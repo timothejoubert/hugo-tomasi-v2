@@ -322,6 +322,7 @@ defineExpose<PlayableRef>({
     --v-prismic-image-object-fit: cover;
 
     // Video.js skin theme, inherited through its shadow root (other variables: media-components.md)
+    --media-border-radius: 0px; // with its unit: used in calc()
     --media-accent-color: var(--color-accent);
     --media-accent-text-color: #000;
 
