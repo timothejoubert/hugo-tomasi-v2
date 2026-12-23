@@ -161,34 +161,20 @@ titre de la nouvelle page après navigation (voir P1-2), et le composant
 `VWindow.vue` inutilisé pourrait être retiré ou clairement marqué comme
 en attente.
 
-### P1-2 — Pas de gestion de focus explicite après navigation — **à faire**
-
-> Mise à jour du 2026-12-23 : le correctif décrit plus bas n'est pas dans le
-> code. `focus-on-navigate.client.ts` n'a jamais été commité, et `<main>` porte
-> `tabindex="0"` (arrêt de tabulation inutile) au lieu de `-1`.
-
-**Fichiers** : `app/plugins/focus-on-navigate.client.ts`, `app/components/VPageWrapper.vue`
+### P1-2 — Pas de gestion de focus explicite après navigation — **corrigé**
+**Fichiers** : `app/composables/use-route-title-focus.ts`, `app/components/VPageWrapper.vue`
 **WCAG** : [2.4.3 Ordre de focus](https://www.w3.org/WAI/WCAG22/Understanding/focus-order) (A)
 
-`<NuxtRouteAnnouncer />` est présent (annonce le changement de titre aux
-lecteurs d'écran), et un `scrollBehavior` personnalisé gère le scroll.
-Mais rien ne déplaçait explicitement le focus clavier après un changement
-de route — le comportement par défaut du navigateur peut laisser le focus
-sur l'ancien lien cliqué ou sur `<body>`, ce qui désoriente un utilisateur
-clavier/lecteur d'écran sur un site à navigation interne fréquente
-(listing ↔ détail projet).
+Rien ne déplaçait le focus après un changement de page : il restait sur le
+lien cliqué ou retombait sur `<body>`.
 
-> Correctif prévu : `<main id="main-content">` (`VPageWrapper.vue`) a désormais
-> `tabindex="-1"` (le rendait non focusable programmatiquement), et un
-> nouveau plugin client `focus-on-navigate.client.ts` y déplace le focus
-> dans `router.afterEach`. Il réutilise exactement la même condition que
-> `scrollBehavior` (`to.matched[0] === from.matched[0]`) pour ignorer les
-> navigations "modale projet" (cf. P1-1) et ne pas voler le focus au
-> composant qui les gère, ainsi que les navigations avec ancre (`to.hash`),
-> qui ont déjà leur propre cible de focus native.
+> Corrigé le 2026-12-23 : `useRouteTitleFocus` (repris du starter) place le
+> focus sur le `<h1>` de la nouvelle page, une fois la transition terminée, et
+> ne fait rien si seuls l'ancre ou les paramètres changent. `<main>` n'a plus
+> de `tabindex="0"`, un arrêt de tabulation inutile.
 
 ### P1-3 — `alt` d'image entièrement dépendant de la saisie éditoriale Prismic
-**Fichier** : `app/components/VPrismicImg.vue`
+**Fichier** : `app/components/VPrismicImage.vue`
 **WCAG** : [1.1.1 Contenu non textuel](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) (A)
 
 `alt: props.alt || media.value.alt` est un bon pattern (override possible,
@@ -219,10 +205,10 @@ stylé visuellement. Prioritaire si le CMS autorise l'ajout de titres dans
 les champs concernés (Introduction, Media, About).
 
 ### P1-5 — Vidéo native sans sous-titres possibles
-**Fichier** : `app/components/VVideoPlayer.vue`
+**Fichier** : `app/components/VPrismicVideo.vue`
 
-Aucune prop/mécanisme pour attacher une piste `<track kind="captions">`
-sur le lecteur `<video>` natif.
+> Mise à jour du 2026-12-23 : `VPrismicVideo` accepte une prop `tracks`.
+> Reste à créer le champ Prismic qui fournira le fichier VTT.
 
 *Piste* : si du contenu vidéo porteur d'information parlée est
 prévu (showreel commenté, interview), prévoir un champ Prismic pour un
@@ -382,13 +368,13 @@ avant chaque mise en production.
 |---|----------|------|---------|------------|
 | P0-1 | Bloquant | ✅ Corrigé | Switch de langue non clavier | `VMainNav.vue` |
 | P0-2 | Bloquant | ✅ Corrigé | Carrousel sans clavier, boutons sans nom | `VCarousel.vue`, `VProjectsCarousel.vue`, `VMediaViewer.vue` |
-| P0-3 | Bloquant | ✅ Corrigé | `<iframe>` embed sans `title` | `VVideoPlayer.vue`, `VPrismicMedia.vue`, `utils/prismic/media.ts` |
+| P0-3 | Bloquant | ✅ Corrigé | `<iframe>` embed sans `title` | `VPrismicVideo.vue` |
 | P0-4 | Bloquant | ⚠️ Partiel | Contraste `color-accent` / effet invert nav | `_themes.scss`, `VHighlightedText.vue` — effet nav laissé pour arbitrage DA |
 | P1-1 | Majeur | À faire | `VWindow.vue` non branché, focus modale à clarifier | `VWindow.vue`, `projets/[uid].vue` |
-| P1-2 | Majeur | À faire (correctif absent du code) | Pas de déplacement de focus après navigation | `plugins/focus-on-navigate.client.ts`, `VPageWrapper.vue` |
-| P1-3 | Majeur | À faire (gouvernance) | `alt` dépendant à 100% de l'éditorial | `VPrismicImg.vue` |
+| P1-2 | Majeur | ✅ Corrigé | Pas de déplacement de focus après navigation | `use-route-title-focus.ts`, `VPageWrapper.vue` |
+| P1-3 | Majeur | À faire (gouvernance) | `alt` dépendant à 100% de l'éditorial | `VPrismicImage.vue` |
 | P1-4 | Majeur | À faire | Rich text headless sans mapping sémantique garanti | `VRichText.vue`, `VText.vue` |
-| P1-5 | Majeur | À faire | Vidéo native sans sous-titres | `VVideoPlayer.vue` |
+| P1-5 | Majeur | ⚠️ Partiel | Vidéo native sans sous-titres (champ Prismic manquant) | `VPrismicVideo.vue` |
 | P1-6 | Majeur | ✅ Corrigé | `aria-label` du skip link non traduit | `VSkipLink.vue` |
 | P1-7 | Majeur | ✅ Corrigé | Nom accessible des liens sociaux via `title` seul | `VSocials.vue` |
 | P2-1 | Mineur | ✅ Corrigé | `aria-live="assertive"` trop fort | `VClipBoard.vue` |

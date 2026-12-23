@@ -32,10 +32,12 @@ propre au site, en complément des conventions de `../home/docs/`.
 
 ## Vérifier un changement
 
-`pnpm lint`, puis `pnpm build`, qui lit le vrai repository Prismic. Il n'y a
-ni test ni script `typecheck`. `pnpm lint:js` échoue déjà sur des erreurs de
-style antérieures (voir `TODO.md`) : ne corriger que les fichiers touchés, et
-comparer le nombre d'erreurs avant et après.
+`pnpm lint`, `pnpm typecheck` et `pnpm test` passent sans erreur, puis
+`pnpm build`, qui lit le vrai repository Prismic.
+
+Une vidéo YouTube qui refuse de jouer (erreur 150) sur `127.0.0.1` n'est pas
+forcément cassée : le showreel de l'accueil n'y démarre pas, mais joue depuis
+un nom de domaine.
 
 `pnpm type-gen` lance `npx prismic gen types`, qu'un agent ne peut pas
 exécuter sans `--task-id` et `--user-intent` : lancer
@@ -51,8 +53,12 @@ exécuter sans `--task-id` et `--user-intent` : lancer
 - `VPageWrapper` rassemble les médias de toutes les `MediaSlice` de la page et
   les passe aux slices par le `context` de `SliceZone` : la visionneuse
   navigue ainsi dans toute la page.
-- `VPictureSource` ne rend rien, volontairement : `VImg` lit les props de ces
-  enfants dans son slot pour construire les `<source>`.
+- Médias (`VPrismicMedia`, `VPrismicImage`, `VPrismicVideo`) : lire
+  `docs/media-components.md`, copie de la doc du starter, avant d'y toucher.
+  Propre à ce site : `play()` / `pause()` exposés pour `VMediaViewer`, et la
+  vidéo d'arrière-plan recadrée façon `object-fit: cover`.
+- `VMarquee` utilise le moteur de boucle du starter (`useInfiniteLoop`), qui
+  ignore ici la molette verticale pour ne pas bloquer le défilement de la page.
 - `/llms.txt` (`server/routes/`) et le sitemap partagent
   `shared/prismic-projects.ts`.
 - Une seule locale active, `fr`, sans préfixe d'URL (`i18n/i18n.ts`).
@@ -70,5 +76,7 @@ contient le plan de redirections (`redirect-plan.md`) : ne pas le supprimer.
 
 ## Notes de version
 
-- `typescript` est forcé en 5.9 par un override de `pnpm-workspace.yaml`, qui
+- `typescript` est forcé en 6.0 par un override de `pnpm-workspace.yaml`, qui
   en documente la raison : le revoir à chaque mise à jour des dépendances.
+- Les paquets `@videojs/*` sont épinglés à la même version exacte : les monter
+  ensemble, puis vérifier un projet, la visionneuse et la vidéo d'accueil.

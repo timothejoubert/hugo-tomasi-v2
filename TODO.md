@@ -14,16 +14,12 @@
 ### Avant la bascule de hugotomasi.com
 - Remplacer les favicons, `apple-touch-icon.png` et `site.webmanifest`, encore des placeholders unis (`#151515`).
 - Appliquer les redirections de l'ancien site (`old-site-hugotomasi/redirect-plan.md`, local).
-- Redirections d'alias (`/bio`, `/about`) : elles sont prérendues, donc Netlify sert une page 200 avec meta-refresh au lieu d'une 301. Correction dans `../home/docs/learnings.md` (« Redirections prérendues servies en 200 sur Netlify »).
 
 ### Alignement sur les conventions de `../home/docs/`
-- `pnpm lint:js` : 56 erreurs de style (2026-12-23), surtout dans `app/slices/index.ts` et `scripts/`. Ignorer le premier (généré par Prismic), corriger le reste.
-- Ajouter un script `typecheck` et Vitest (`test/unit/`, `test/nuxt/`), comme dans le starter.
-- Supprimer `.editorconfig`, et l'extension correspondante dans `.vscode/extensions.json` ; déclarer les règles d'espaces dans ESLint et Stylelint, y compris sous `@stylistic/scss/`.
-- Erreurs de page : `useFetchPage` les lève lui-même, la convention les confie à `VPageWrapper`.
 - Composants jamais utilisés, à brancher ou supprimer : `VHeaderBottom`, `VHighlightedText`, `VProjectNeighbors`, `VSortLink`, `VStarRate`, `VTime`, `VWindow`.
 
 ### Done
+- Port du starter (2026-12-23) : outillage (typecheck, Vitest, règles d'espaces dans les linters), requêtes et preview Prismic, erreurs et meta dans `VPageWrapper`, alias en 301, prérendu de toutes les pages du sitemap, focus après navigation, transition entre pages, composants médias, moteur de boucle du `VMarquee`. Les entrées plus bas qui citent `VImg`, `VPrismicImg`, `VPictureSource` ou `VVideoPlayer` décrivent des composants supprimés depuis.
 - perf: `VHeaderHome` — l'embed vidéo (iframe YouTube) était monté immédiatement au render initial, en concurrence avec le reste du chargement critique de la home. Le montage de `VPrismicMedia` est désormais différé à l'idle du navigateur (`requestIdleCallback`, fallback `setTimeout` 200ms), avec le thumbnail oEmbed de la vidéo (`embed_video.thumbnail_url`) affiché immédiatement en poster statique (`fetchpriority="high"`) pour que le hero reste visuellement complet pendant l'attente. Vérifié via le HTML SSR (`curl`) : plus aucun `<iframe>` dans le payload initial, seul le poster y figure ; l'iframe n'apparaît qu'après hydratation côté client.
 - feat: amélioration des structured data (schema.org) des projets — `usePrismicProjectSchemaOrg` ajoute désormais `keywords` (tags Prismic du document), `creator` (référence vers l'identité `Person` globale du plugin, via son `@id` complet — `CreativeWork` n'a pas de resolver dédié dans `nuxt-schema-org` donc une référence courte `{'@id': '#identity'}` ne s'y résout pas) et un nœud `VideoObject` quand `project_page.embed` contient une vidéo (name/thumbnailUrl/embedUrl/uploadDate, ce dernier approximé via `creation_date` faute de champ dédié). Le `WebSite` global (`app/plugins/prismic-schema-org.ts`) n'avait par ailleurs pas de `name` du tout (pas de fallback natif côté `nuxt-schema-org`, contrairement à `url`) — ajouté depuis `runtimeConfig.public.site.name`.
 - feat: `getPrismicSitemapUrls` branché sur `sitemap.urls` (nuxt.config.ts) — n'était référencé nulle part (code mort). Vérifié avec un build en `NUXT_PUBLIC_SITE_ENV=production` : les 20 projets apparaissent dans `dist/__sitemap__/fr.xml` avec `loc`/`lastmod`/image, en plus des routes statiques déjà auto-découvertes par `@nuxtjs/sitemap`.
