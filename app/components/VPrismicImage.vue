@@ -177,8 +177,8 @@ const Img = () => {
         // Attribute rather than class: the <noscript> style in nuxt.config.ts targets it
         'data-blur-up': isBlurred ? '' : undefined,
         // An error ends the blur too, the image would stay blurred for good otherwise
-        'onLoad': [() => isLoading.value = false, onLoad],
-        'onError': [() => isLoading.value = false, onError],
+        'onLoad': [() => isLoading.value = false, onLoad].filter(Boolean),
+        'onError': [() => isLoading.value = false, onError].filter(Boolean),
     })
 }
 const PictureSources = () => [
