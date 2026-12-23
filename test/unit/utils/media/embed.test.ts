@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getEmbedPlayerSource, parseEmbedUrl } from '~/utils/media/embed'
+import { getEmbedPlayerSource, parseEmbedUrl, getEmbedIframeUrl } from '~/utils/media/embed'
 
 describe('parseEmbedUrl', () => {
     it.each([
@@ -57,5 +57,16 @@ describe('getEmbedPlayerSource', () => {
     it('keeps the hash of an unlisted Vimeo video', () => {
         expect(getEmbedPlayerSource({ platform: 'vimeo', id: '123456789', hash: 'abcdef0123' }).src)
             .toBe('https://vimeo.com/123456789/abcdef0123')
+    })
+})
+
+describe('getEmbedIframeUrl', () => {
+    it.each([
+        ['https://youtu.be/tUqUTDQcqGc?si=x', 'https://www.youtube.com/embed/tUqUTDQcqGc'],
+        ['https://vimeo.com/557987465', 'https://player.vimeo.com/video/557987465'],
+        ['https://vimeo.com/557987465/abc123', 'https://player.vimeo.com/video/557987465?h=abc123'],
+        ['https://example.com/video', 'https://example.com/video'],
+    ])('gives the player of %s', (url, expected) => {
+        expect(getEmbedIframeUrl(url)).toBe(expected)
     })
 })

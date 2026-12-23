@@ -43,3 +43,12 @@ export function getEmbedPlayerSource({ platform, id, hash }: EmbedSource) {
         engine: { vimeo: { dnt: true } },
     }
 }
+
+/** URL of the player to put in an iframe (schema.org `embedUrl`). An unknown platform keeps its URL. */
+export function getEmbedIframeUrl(url: string) {
+    const source = parseEmbedUrl(url)
+    if (!source) return url
+    if (source.platform === 'youtube') return `https://www.youtube.com/embed/${source.id}`
+
+    return `https://player.vimeo.com/video/${source.id}${source.hash ? `?h=${source.hash}` : ''}`
+}

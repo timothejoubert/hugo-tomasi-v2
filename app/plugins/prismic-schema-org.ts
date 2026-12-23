@@ -20,6 +20,9 @@ export default defineNuxtPlugin(async () => {
         definePerson({
             name: setting.value?.publisher_name || undefined,
             description: setting.value?.publisher_description || undefined,
+            jobTitle: 'Motion designer et réalisateur 3D',
+            address: { '@type': 'PostalAddress', 'addressLocality': 'Lyon', 'addressCountry': 'FR' },
+            knowsAbout: ['Motion design', 'Animation 3D', 'Mapping vidéo', 'VJing', 'Montage vidéo', 'Étalonnage'],
             url: getFilledLinkToWeb(setting.value?.publisher_url)?.url,
             email: setting.value?.publisher_email || undefined,
             sameAs: setting.value?.publisher_socials

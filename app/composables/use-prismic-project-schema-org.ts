@@ -2,8 +2,10 @@ import { toRef } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { isFilled } from '@prismicio/client'
 import type { EmbedField, OEmbedExtra, VideoOEmbed } from '@prismicio/client'
-import { joinURL, withTrailingSlash } from 'ufo'
+import { joinURL } from 'ufo'
 import { ensureProtocol } from '~/utils/url'
+import { getEmbedIframeUrl } from '~/utils/media/embed'
+import { getSchemaOrgIdentityId } from '~/utils/schema-org'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
 import type { ProjectPageDocument } from '~~/prismicio-types'
 
@@ -39,7 +41,7 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
     // id ourselves is what makes this resolve to the same Person defined in
     // app/plugins/prismic-schema-org.ts, standard JSON-LD `@id` matching (by exact string) does
     // the rest, independently of nuxt-schema-org's own resolution pipeline.
-    const identityId = `${withTrailingSlash(siteUrl)}#identity`
+    const identityId = getSchemaOrgIdentityId(siteUrl)
 
     useSchemaOrg([
         {
@@ -59,7 +61,7 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
                     description: description,
                     thumbnailUrl: embed.thumbnail_url || undefined,
                     uploadDate: isFilled.date(data.creation_date) ? data.creation_date : undefined,
-                    embedUrl: embed.embed_url,
+                    embedUrl: getEmbedIframeUrl(embed.embed_url),
                 })
                 : undefined,
         },

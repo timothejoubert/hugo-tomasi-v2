@@ -1,18 +1,21 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
+import { getSchemaOrgIdentityId } from '~/utils/schema-org'
+import { ensureProtocol } from '~/utils/url'
 
 const page = await useFetchPage(prismicDocumentType.ABOUT)
 const document = computed(() => page.document)
 
 const { data: settings } = await usePrismicSettingsDocument()
 const socials = computed(() => settings.value?.data?.publisher_socials)
+const identityId = getSchemaOrgIdentityId(ensureProtocol(useRuntimeConfig().public.site.url))
 const email = computed(() => settings.value?.data?.publisher_email || '')
 </script>
 
 <template>
     <VPageWrapper
         :page="page"
-        :meta="{ schemaOrgType: 'AboutPage' }"
+        :meta="{ schemaOrgType: 'AboutPage', mainEntityId: identityId }"
         :class="$style.root"
     >
         <header
