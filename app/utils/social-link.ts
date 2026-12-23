@@ -7,6 +7,7 @@ const SOCIAL_ICONS: Record<string, string> = {
     behance: 'uil:behance',
     tiktok: 'material-symbols:link',
     vimeo: 'material-symbols:link',
+    malt: 'material-symbols:link',
 }
 
 function getSocialName(url: string) {
@@ -20,6 +21,7 @@ function getSocialName(url: string) {
         if (domain.includes('behance')) return 'behance'
         if (domain.includes('tiktok')) return 'tiktok'
         if (domain.includes('vimeo')) return 'vimeo'
+        if (domain.includes('malt')) return 'malt'
         if (domain.includes('twitter') || domain.includes('x.com')) return 'twitter'
     }
     return undefined
