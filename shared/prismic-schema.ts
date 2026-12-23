@@ -119,8 +119,8 @@ export function isDynamicDocument(type: PrismicDocumentType) {
  * Static-friendly: works the same whether served (SSR) or prerendered (`nuxi generate`).
  * Note: only handles alias paths without dynamic segments (none currently need one).
  */
-export function getPrismicAliasRedirects(): Record<string, { redirect: string }> {
-    const rules: Record<string, { redirect: string }> = {}
+export function getPrismicAliasRedirects(): Record<string, { redirect: { to: string, statusCode: 301 } }> {
+    const rules: Record<string, { redirect: { to: string, statusCode: 301 } }> = {}
 
     for (const route of prismicDocumentRoutes) {
         if (!('alias' in route) || !route.alias?.length) continue
@@ -128,7 +128,8 @@ export function getPrismicAliasRedirects(): Record<string, { redirect: string }>
         const target = getRoutePath(route.name)
         for (const alias of route.alias) {
             const literalAlias = alias.replace('/:lang?', '') || '/'
-            rules[literalAlias] = { redirect: target }
+            // Permanent: Nitro's default is a temporary 307, written 302 for Netlify
+            rules[literalAlias] = { redirect: { to: target, statusCode: 301 } }
         }
     }
 
