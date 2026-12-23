@@ -70,11 +70,13 @@ onBeforeUnmount(() => {
                 :class="[$style.cell, appliedRevealed && $style['cell--swapped']]"
                 :style="{ '--char-index': index }"
             >
-                <span :class="[$style.line, $style['line--current']]">{{ char === ' ' ? '\u00A0' : char }}</span>
+                <!-- Drawn by CSS: crawlers read the HTML text, where every letter would appear twice -->
                 <span
-                    :class="[$style.line, $style['line--incoming']]"
-                    aria-hidden="true"
-                >{{ char === ' ' ? '\u00A0' : char }}</span>
+                    v-for="line in (['current', 'incoming'] as const)"
+                    :key="line"
+                    :class="[$style.line, $style[`line--${line}`]]"
+                    :data-char="char === ' ' ? '\u00A0' : char"
+                />
             </span>
         </template>
         <VSplitText
@@ -127,6 +129,10 @@ onBeforeUnmount(() => {
 
 .line {
     display: block;
+
+    &::before {
+        content: attr(data-char);
+    }
 
     @media (prefers-reduced-motion: no-preference) {
         transition: var(--v-animated-text-duration) ease(out-quad);

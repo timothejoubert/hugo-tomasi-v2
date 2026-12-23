@@ -16,6 +16,7 @@ const isCtaHovered = ref(false)
         @mouseenter="isCtaHovered = true"
         @mouseleave="isCtaHovered = false"
     >
+        <span class="visually-hidden">{{ content }}</span>
         <VAnimatedText
             :content="content"
             :revealed="isCtaHovered"
