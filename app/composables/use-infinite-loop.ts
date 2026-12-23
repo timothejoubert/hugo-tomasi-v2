@@ -15,7 +15,7 @@ export const LOOP_OFFSET_PROPERTY = '--v-loop-offset'
  * Engine of an endless horizontal loop: the track renders the same set `copyCount` times and moves by
  * a CSS offset, wrapped within one copy. Native scrolling can't loop, hence the requestAnimationFrame.
  * - Moves by itself (auto-scroll), and follows horizontal wheel scrolls and mouse drags (with momentum).
- * - Auto-scroll pauses on hover, focus, drag, `pause()`, and never runs with `prefers-reduced-motion`.
+ * - Auto-scroll pauses out of the viewport, on hover, focus, drag, `pause()`, and never runs with `prefers-reduced-motion`.
  * - A focused item out of view is brought back to the center (keyboard).
  * Headless: the component renders the copies and applies the offset (see `LOOP_OFFSET_PROPERTY`).
  */
@@ -33,6 +33,8 @@ export function useInfiniteLoop(
     const prefersReducedMotion = usePreferredReducedMotion()
     const isHovered = useElementHover(root)
     const { focused: hasFocus } = useFocusWithin(root)
+    const isInViewport = ref(true)
+    useIntersectionObserver(root, entries => isInViewport.value = !!entries.at(-1)?.isIntersecting)
 
     let offset = 0
     let setWidth = 0
@@ -71,14 +73,15 @@ export function useInfiniteLoop(
 
     const isAutoScrolling = computed(() => isEnabled()
         && prefersReducedMotion.value !== 'reduce'
+        && isInViewport.value
         && !userPaused.value
         && !isHovered.value
         && !hasFocus.value
         && !isDragging.value)
 
-    useRafFn(({ delta }) => {
-        if (isAutoScrolling.value) move(-(speed * delta) / 1000)
-    })
+    // No frame is requested while the loop is still: out of the viewport, it would drain the battery for nothing
+    const { pause, resume } = useRafFn(({ delta }) => move(-(speed * delta) / 1000), { immediate: false })
+    watch(isAutoScrolling, isScrolling => isScrolling ? resume() : pause(), { immediate: true })
 
     useEventListener(root, 'wheel', (event: WheelEvent) => {
         // Vertical wheel left to the page, unlike the starter: a full-width marquee would trap its scroll

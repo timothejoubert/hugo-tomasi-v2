@@ -81,6 +81,34 @@ describe('useInfiniteLoop', () => {
         expect(isAutoScrolling.value).toBe(true)
     })
 
+    it('requests no frame out of the viewport, and resumes back in it', async () => {
+        let notify: (isIntersecting: boolean) => Promise<void> = async () => {}
+        vi.stubGlobal('IntersectionObserver', class {
+            constructor(callback: IntersectionObserverCallback) {
+                notify = async (isIntersecting) => {
+                    callback([{ isIntersecting } as IntersectionObserverEntry], this as never)
+                    await nextTick()
+                }
+            }
+
+            observe() {}
+            disconnect() {}
+        })
+        setup()
+        await notify(false)
+        const requestFrame = vi.spyOn(window, 'requestAnimationFrame')
+        const stoppedAt = offset()
+        vi.advanceTimersByTime(1000)
+        expect(offset()).toBe(stoppedAt)
+        expect(requestFrame).not.toHaveBeenCalled()
+
+        await notify(true)
+        vi.advanceTimersByTime(1000)
+        expect(offset()).not.toBe(stoppedAt)
+        vi.unstubAllGlobals()
+        requestFrame.mockRestore()
+    })
+
     it('does not run while disabled', () => {
         const { isAutoScrolling } = setup({ enabled: false })
         vi.advanceTimersByTime(1000)
