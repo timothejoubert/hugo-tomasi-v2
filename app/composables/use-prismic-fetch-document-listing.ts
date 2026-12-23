@@ -1,37 +1,34 @@
-import type { PrismicRepeatableDocumentType } from '~/types/api'
+import type { RepeatableDocument } from '~/types/api'
 import { generateHashFromObject } from '~/utils/hash'
 
 type PrismicClient = ReturnType<typeof usePrismic>['client']
 export type GetAllByTypeParams = Parameters<PrismicClient['getAllByType']>[1]
 
+export type RepeatableDocumentType = RepeatableDocument['type']
+
 export function usePrismicFetchDocumentListing(
-    prismicDocument: PrismicRepeatableDocumentType,
+    prismicDocument: RepeatableDocumentType,
     options: MaybeRefOrGetter<GetAllByTypeParams> = {},
 ) {
-    const prismicClient = usePrismic().client
-    const fetchOptions = computed(() => {
-        return {
-            ...useLocale()?.fetchLocaleOption.value,
-            ...toValue(options),
-        }
-    })
+    const { client: prismicClient, fetchOptions: requestOptions } = usePrismicRequest()
 
-    const hash: string[] = [prismicDocument]
-    if (Object.keys(fetchOptions.value).length) {
-        hash.push(generateHashFromObject(fetchOptions.value))
-    }
+    // Route resolution comes from the client config (nuxt.config.ts `prismic.clientConfig.routes`).
+    const fetchOptions = computed(() => ({
+        ...requestOptions.value,
+        ...toValue(options),
+    }))
 
-    const key = `documents-${hash.join('-')}`
+    const key = `documents-${prismicDocument}-${generateHashFromObject(fetchOptions.value)}`
 
-    return useAsyncData(
-        key,
-        () => prismicClient.getAllByType(prismicDocument, fetchOptions.value),
-        {
-            getCachedData: (key, nuxtApp, ctx) => {
-                if (ctx.cause !== 'initial') return undefined
-                return nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key]
-            },
-            watch: [fetchOptions],
+    return useAsyncData(key, () => prismicClient.getAllByType(prismicDocument, fetchOptions.value), {
+        // Only reuse cached data for the component's initial fetch, not for `watch`-triggered
+        // refetches: otherwise changing `fetchOptions` (e.g. a sort ordering) would re-serve the
+        // stale cached list instead of actually refetching.
+        getCachedData: (key, nuxtApp, ctx) => {
+            if (ctx.cause !== 'initial') return undefined
+            return getCachedPayload(key, nuxtApp)
         },
-    )
+        deep: false,
+        watch: [fetchOptions],
+    })
 }

@@ -1,44 +1,43 @@
 import { NotFoundError } from '@prismicio/client'
-import type { AsyncData, AsyncDataOptions, NuxtError } from '#app'
+import type { AsyncDataOptions } from '#app'
 import type { ExtractPrismicDocument, PrismicDocumentType } from '~/types/api'
 import { isDynamicDocument } from '~~/shared/prismic-schema'
 
 export function usePrismicFetchDocument<Type extends PrismicDocumentType = PrismicDocumentType>(
     prismicDocument: Type | undefined,
     options?: { uid?: string, id?: string } & AsyncDataOptions<ExtractPrismicDocument<Type> | undefined>,
-): AsyncData<ExtractPrismicDocument<Type> | undefined, NuxtError<unknown> | undefined> {
-    const { uid: uidOverride, id: idOverride, ...asyncDataOptions } = options ?? {}
+) {
+    const { uid: uidOverride, id, ...asyncDataOptions } = options ?? {}
 
     const route = useRoute()
     const routeUid = uidOverride || route.params?.uid || ''
-    const uid = Array.isArray(routeUid) ? routeUid.at(-1) : routeUid // get the last uid when route has subPage
+    // A single type (settings, menu) is the same document on every route: keyed without the route's uid,
+    // it is fetched once instead of once per dynamic page
+    const isDynamic = !!prismicDocument && isDynamicDocument(prismicDocument)
+    const uid = isDynamic ? (Array.isArray(routeUid) ? routeUid.at(-1) : routeUid) : undefined // last uid of a subpage
 
-    const { documentId: previewId } = usePrismicPreviewRoute()
-    const documentId = computed(() => idOverride || previewId.value)
+    const { documentId, isPreview } = usePrismicPreviewRoute()
 
-    const dataKey = `page-${prismicDocument}-${uid || documentId.value || 'single-document'}`
+    const dataKey = `page-${prismicDocument}-${id || uid || documentId.value || 'single-document'}`
 
-    const prismicClient = usePrismic().client
-    const { fetchLocaleOption } = useLocale()
+    const { client: prismicClient, fetchOptions } = usePrismicRequest()
 
-    const prismicFetchOptions = {
-        ...fetchLocaleOption.value,
-        brokenRoute: '/404',
-    }
+    return useAsyncData<ExtractPrismicDocument<Type> | undefined>(dataKey, async () => {
+        const prismicFetchOptions = fetchOptions.value
 
-    // `useAsyncData`'s own PickFrom/KeysOf machinery can't statically collapse to `ExtractPrismicDocument<Type>` while `Type` is still abstract here — true for any concrete `Type`, unprovable to TS inside the generic body
-    return useAsyncData<ExtractPrismicDocument<Type> | undefined>(dataKey, async (): Promise<ExtractPrismicDocument<Type> | undefined> => {
         try {
-            if (documentId.value) {
-                // preview mode can resolve to any document type, not just `Type` — the caller requested `Type`, so trust that contract here
-                return await prismicClient.getByID(documentId.value, prismicFetchOptions) as ExtractPrismicDocument<Type>
+            if (id) return await prismicClient.getByID(id, prismicFetchOptions) as ExtractPrismicDocument<Type>
+            if (isPreview.value && documentId.value) {
+                // Every fetch of the preview page sees the documentId: only the one of the previewed type keeps it
+                const previewed = await prismicClient.getByID(documentId.value, prismicFetchOptions)
+                if (previewed.type === prismicDocument) return previewed as ExtractPrismicDocument<Type>
             }
-            if (uid && prismicDocument && isDynamicDocument(prismicDocument)) {
-                // @ts-expect-error — @prismicio/client's own ExtractDocumentType<AllDocumentTypes, Type> is structurally identical to our ExtractPrismicDocument<Type>, but TS won't unify the two deferred generic aliases while `Type` is still abstract
+            if (uid && prismicDocument) {
+                // @ts-expect-error - prismicDocument is a generic string, getByUID expects a narrower literal type
                 return await prismicClient.getByUID(prismicDocument, uid, prismicFetchOptions)
             }
             if (prismicDocument) {
-                // @ts-expect-error — same deferred-generic-alias limitation as getByUID above
+                // @ts-expect-error - prismicDocument is a generic string, getSingle expects a narrower literal type
                 return await prismicClient.getSingle(prismicDocument, prismicFetchOptions)
             }
             return undefined
@@ -50,9 +49,9 @@ export function usePrismicFetchDocument<Type extends PrismicDocumentType = Prism
             throw e
         }
     }, {
-        getCachedData: (key, nuxtApp) => nuxtApp.static.data?.[key] ?? nuxtApp.payload.data?.[key],
+        getCachedData: getCachedPayload,
         dedupe: 'defer',
         deep: false,
         ...asyncDataOptions,
-    }) as AsyncData<ExtractPrismicDocument<Type> | undefined, NuxtError<unknown> | undefined>
+    })
 }
