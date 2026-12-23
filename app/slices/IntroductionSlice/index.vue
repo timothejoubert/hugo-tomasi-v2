@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Content } from '@prismicio/client'
-import type { FilledLinkToMediaField, ImageField, RTTextNodeBase } from '@prismicio/types'
+import { asText, isFilled } from '@prismicio/client'
+import type { PrismicImageFieldValue } from '~/types/media'
 
 interface Item {
     type: 'text' | 'media'
-    media?: ImageField | FilledLinkToMediaField
+    media?: PrismicImageFieldValue
     content?: string
 }
 
@@ -14,12 +15,11 @@ const MEDIA_INCLUDE_SYMBOL = '[]'
 
 const isVisible = ref(false)
 
-const text = computed((): string | undefined => {
-    return (props.slice.primary.content?.[0] as RTTextNodeBase)?.text
-})
+// First paragraph only
+const text = computed(() => asText(props.slice.primary.content.slice(0, 1) as typeof props.slice.primary.content))
 
 const medias = computed(() => {
-    return props.slice.items.filter(item => item?.medias?.url).map(item => item.medias as FilledLinkToMediaField)
+    return props.slice.items.map(item => item.medias).filter(media => isFilled.linkToMedia(media))
 })
 
 const content = computed((): Item[] => {
@@ -85,17 +85,15 @@ onBeforeUnmount(disposeIntersectionObserver)
                 <template v-if="item.type === 'text'">
                     {{ item.content }}
                 </template>
-                <VPrismicImg
+                <VPrismicImage
                     v-else-if="item.media"
                     :field="item.media"
                     width="600"
                     height="390"
-                    placeholder="/images/placeholder.jpg"
                     :class="$style.image"
-                    fit="cover"
-                    :modifiers="{ crop: 'edges' }"
+                    :modifiers="{ crop: ['edges'] }"
                     sizes="200px"
-                    aria-hidden="true"
+                    alt=""
                 />
             </span>
         </p>
@@ -152,12 +150,12 @@ onBeforeUnmount(disposeIntersectionObserver)
 }
 
 .image {
+    --v-prismic-image-height: calc(100% + #{20px});
+    --v-prismic-image-object-fit: cover;
+
     position: absolute;
-    width: 100%;
-    height: calc(100% + #{20px});
-    object-fit: cover;
     opacity: 0;
-    transition: opacity 0.5s ease(out-quad);
+    transition: opacity 0.5s ease(out-quad), filter 0.4s ease-out;
 
     .root--visible & {
         opacity: 1;

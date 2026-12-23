@@ -53,7 +53,15 @@
     "carousel.next": "Projet suivant",
     "media_viewer.close": "Fermer l'aperçu",
     "media_viewer.carousel_aria_label": "Aperçu des médias",
-    "video_embed.default_title": "Vidéo intégrée",
-    "project_header.play_video": "Lire la vidéo",
-    "socials.link_aria_label": "Profil {name} (nouvel onglet)"
+    "socials.link_aria_label": "Profil {name} (nouvel onglet)",
+    "preview.loading": "Chargement de la prévisualisation…",
+    "link.new_window": "nouvelle fenêtre",
+    "skip_to_footer": "Aller au pied de page",
+    "media.play": "Lire la vidéo",
+    "media.play_title": "Lire la vidéo : {title}",
+    "media.play_background": "Lire la vidéo d'arrière-plan",
+    "media.pause_background": "Mettre en pause la vidéo d'arrière-plan",
+    "media.copyright": "© {copyright}",
+    "marquee.pause": "Mettre en pause le défilement",
+    "marquee.play": "Reprendre le défilement"
 }

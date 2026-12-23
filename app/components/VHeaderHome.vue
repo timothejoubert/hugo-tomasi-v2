@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { isFilled } from '@prismicio/client'
-import type { EmbedField, OEmbedExtra, VideoOEmbed } from '@prismicio/client'
 import type { HomePageDocumentData } from '~~/prismicio-types'
 
 interface VHeaderHomeProps {
@@ -15,30 +14,6 @@ const mediaField = computed(() => isFilled.embed(props.pageData?.embed_video) ? 
 const hasVideo = computed(() => !!mediaField.value && (
     isFilled.embed(props.pageData?.embed_video) || isFilled.linkToMedia(props.pageData?.media)
 ))
-
-// The embed's own oEmbed thumbnail — shown immediately as a lightweight poster while the actual
-// player mount is deferred below, so the hero isn't visually empty during that wait.
-const embedVideo = computed(() => props.pageData?.embed_video as EmbedField<VideoOEmbed & OEmbedExtra>)
-const posterUrl = computed(() => isFilled.embed(embedVideo.value) ? embedVideo.value.thumbnail_url ?? undefined : undefined)
-
-// The hero's own text/title already covers the LCP — the video (an iframe embed, in production
-// content) brings nothing to it but competes for bandwidth/main-thread during the initial load.
-// Mounting it only once the browser is idle (falling back to a short timeout) keeps that cost off
-// the critical path without ever really delaying playback in practice.
-const shouldMountMedia = ref(false)
-
-function mountMedia() {
-    shouldMountMedia.value = true
-}
-
-onMounted(() => {
-    if (import.meta.client && 'requestIdleCallback' in window) {
-        window.requestIdleCallback(mountMedia, { timeout: 2000 })
-    }
-    else {
-        setTimeout(mountMedia, 200)
-    }
-})
 
 const { open: openMediaViewer } = useMediaViewer()
 
@@ -103,22 +78,12 @@ const loading = ref(false)
             />
         </div>
         <div :class="$style['media-wrapper']">
-            <img
-                v-if="posterUrl"
-                :src="posterUrl"
-                alt=""
-                loading="eager"
-                fetchpriority="high"
-                :class="$style.poster"
-            >
             <VPrismicMedia
-                v-if="hasVideo && shouldMountMedia"
+                v-if="hasVideo"
                 :field="mediaField"
                 :class="$style.media"
-                background
-                fit="cover"
                 loading="eager"
-                fetch-priority="high"
+                :video-props="{ background: true }"
             />
         </div>
     </header>
@@ -236,11 +201,6 @@ const loading = ref(false)
     position: absolute;
     z-index: -2;
     inset: 0;
-    pointer-events: none;
-
-    > * {
-        height: 100%;
-    }
 
     &::after {
         --overlay-transition-color: color-mix(in srgb, var(--color-background) 20%, transparent);
@@ -259,11 +219,13 @@ const loading = ref(false)
     }
 }
 
-.poster {
+.media {
+    // Between the tagline and the footer, whose boxes would cover it
+    --v-prismic-video-toggle-place: center end;
+
     position: absolute;
     width: 100%;
     height: 100%;
     inset: 0;
-    object-fit: cover;
 }
 </style>

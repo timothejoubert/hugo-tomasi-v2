@@ -22,22 +22,11 @@ const spacing = props.slice.primary?.spacing
 const medias = props.slice.items
 
 const mediaSizes = computed(() => {
-    let result = 'xs:100vw sm:100md md:100vw'
+    if (layout === 'centered') return { xs: '100vw', lg: '50vw' }
+    if (layout === 'fullwidth') return { xs: '100vw' }
+    if (layout === 'default' && medias?.length > 1) return { xs: '100vw', lg: '40vw' }
 
-    if (layout === 'centered') {
-        result += ' lg:50vw xl:50vw xxl:50vw hd:50vw qhd:50vw'
-    }
-    else if (layout === 'fullwidth') {
-        result += ' lg:100vw xl:100vw xxl:100vw hd:100vw qhd:100vw'
-    }
-    else if (layout === 'default' && medias?.length > 1) {
-        result += ' lg:40vw xl:40vw xxl:40vw hd:40vw qhd:40vw'
-    }
-    else {
-        result += ' lg:90vw xl:90vw xxl:90vw hd:90vw qhd:90vw'
-    }
-
-    return result
+    return { xs: '100vw', lg: '90vw' }
 })
 
 // Fallback for when this slice isn't rendered through VPageWrapper's SliceZone (which supplies
@@ -93,7 +82,7 @@ function showMediaViewer(field: ReturnType<typeof resolveMediaField>) {
                 :class="$style.media"
                 :field="resolveMediaField(item)"
                 :sizes="mediaSizes"
-                :background="isBackgroundVideo(item)"
+                :video-props="{ background: isBackgroundVideo(item) }"
             />
             <VButton
                 v-if="resolveMediaField(item) && !isVideo(item)"

@@ -18,7 +18,7 @@ const orderedTags = computed(() => {
     return [...tags.value]?.sort((a, b) => a.length - b.length)
 })
 
-const img = computed(() => data.value?.thumbnail || data.value?.main_media)
+const img = computed(() => data.value?.main_media)
 </script>
 
 <template>
@@ -38,13 +38,13 @@ const img = computed(() => data.value?.thumbnail || data.value?.main_media)
             </VPrismicLink>
         </h2>
         <div :class="$style['image-wrapper']">
-            <VPrismicImg
+            <VPrismicImage
                 v-if="img"
                 :field="img"
                 :width="1600"
                 :height="900"
-                sizes="xs:92vw sm:92vw md:80vw lg:70vw xl:70vw hq:70vw qhd:70vw"
-                :modifiers="{ fit: 'crop' }"
+                :sizes="{ xs: '92vw', md: '80vw', lg: '70vw' }"
+                copyright=""
                 :class="$style.img"
             />
             <div
@@ -123,7 +123,7 @@ const img = computed(() => data.value?.thumbnail || data.value?.main_media)
     position: absolute;
     inset: 0;
     transition-duration: 0.3s;
-    transition-property: scale;
+    transition-property: scale, filter;
     transition-timing-function: ease(out-quart);
 
     @media (hover: hover) {

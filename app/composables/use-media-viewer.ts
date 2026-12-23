@@ -1,7 +1,7 @@
-import type { VPrismicMediaField } from '~/components/VPrismicMedia.vue'
+import type { PrismicMediaFieldValue } from '~/types/media'
 
 export interface MediaViewerItem {
-    field: VPrismicMediaField
+    field: PrismicMediaFieldValue
 }
 
 /**

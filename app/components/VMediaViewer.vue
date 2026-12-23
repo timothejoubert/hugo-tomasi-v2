@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { VCarousel } from '#components'
-import type { PlayableRef } from '~/components/VPrismicMedia.vue'
+import type { PlayableRef } from '~/types/media'
 
 const { isOpen, items, startIndex, close } = useMediaViewer()
 
@@ -39,10 +39,7 @@ watch(isOpen, async (open) => {
         // clicked item, and do it without animating (it's the dialog's opening state, not a nav).
         await nextTick()
         carouselEl.value?.scrollToIndex(startIndex.value, 'instant')
-        // Reliable for native <video> (imperative .play() on a same-document element, right after
-        // a user gesture). Embeds instead autoplay via the `:autoplay` binding below, which bakes
-        // `autoplay=1` into the iframe's own src — a postMessage `playVideo()` sent this early
-        // arrives before the iframe's player has finished initializing and is silently dropped.
+        // The visitor asked for the video by opening the viewer: no second click on its play button
         playSlide(startIndex.value)
     }
     else {
@@ -69,7 +66,10 @@ function onBackdropClick(e: MouseEvent) {
 const { themeClass } = useThemeProvider({ preferredTheme: 'dark' })
 
 useEventListener('keydown', (e: KeyboardEvent) => {
+    if (!isOpen.value) return
     if (e.key === 'Escape') closeDialog()
+    // The focused Video.js player seeks with the arrows
+    if ((e.target as HTMLElement).closest?.('video-player')) return
     if (e.key === 'ArrowLeft') carouselEl.value?.scrollByStep(-1)
     if (e.key === 'ArrowRight') carouselEl.value?.scrollByStep(1)
 })
@@ -126,7 +126,6 @@ useEventListener('keydown', (e: KeyboardEvent) => {
                     <VPrismicMedia
                         :ref="(el) => setMediaRef(el, index)"
                         :field="item.field"
-                        :autoplay="index === startIndex"
                         :class="$style.media"
                     />
                 </li>
@@ -183,14 +182,11 @@ useEventListener('keydown', (e: KeyboardEvent) => {
 }
 
 .media {
+    --v-prismic-image-object-fit: contain;
+
+    width: 100%;
     max-width: 100%;
     max-height: 100%;
-
-    :where(video, img) {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-    }
 }
 
 .close {
