@@ -2,7 +2,9 @@ import { toRef } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { isFilled } from '@prismicio/client'
 import type { EmbedField, OEmbedExtra, VideoOEmbed } from '@prismicio/client'
-import { withTrailingSlash } from 'ufo'
+import { joinURL, withTrailingSlash } from 'ufo'
+import { ensureProtocol } from '~/utils/url'
+import { getPrismicMetaSource } from '#shared/prismic-meta'
 import type { ProjectPageDocument } from '~~/prismicio-types'
 
 interface PrismicProjectSchemaOrgBreadcrumbEntry {
@@ -11,9 +13,6 @@ interface PrismicProjectSchemaOrgBreadcrumbEntry {
 }
 
 interface PrismicProjectSchemaOrgMeta {
-    title: string
-    description?: string
-    canonicalUrl: string
     /** Ancestor listing(s) (e.g. home/archive) the project is reached from — this project's own
      * entry is appended automatically, callers only pass what comes before it. */
     breadcrumb?: PrismicProjectSchemaOrgBreadcrumbEntry[]
@@ -22,11 +21,15 @@ interface PrismicProjectSchemaOrgMeta {
 /** schema.org `CreativeWork` node for a project document. There's no Prismic field to select a
  * more specific subtype (`VisualArtwork`, `Photograph`, etc.) — `@type` always falls back to the
  * generic `CreativeWork`, which is a safe default across any kind of creative portfolio. */
-export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<ProjectPageDocument | null | undefined>, meta: PrismicProjectSchemaOrgMeta) {
+export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<ProjectPageDocument | null | undefined>, meta: PrismicProjectSchemaOrgMeta = {}) {
     const doc = toRef(documentOrRef)
     if (!doc.value) return
 
     const { data } = doc.value
+    const siteUrl = ensureProtocol(useRuntimeConfig().public.site.url)
+    const canonicalUrl = joinURL(siteUrl, useRoute().path)
+    const { description } = getPrismicMetaSource(doc.value)
+    const title = data.title || doc.value.uid
     const embed = data.embed as EmbedField<VideoOEmbed & OEmbedExtra>
     const hasVideo = isFilled.embed(embed) && embed.type === 'video'
     // `CreativeWork` has no dedicated nuxt-schema-org resolver (see the module-level comment
@@ -36,24 +39,24 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
     // id ourselves is what makes this resolve to the same Person defined in
     // app/plugins/prismic-schema-org.ts, standard JSON-LD `@id` matching (by exact string) does
     // the rest, independently of nuxt-schema-org's own resolution pipeline.
-    const identityId = `${withTrailingSlash(useRuntimeConfig().public.site.url)}#identity`
+    const identityId = `${withTrailingSlash(siteUrl)}#identity`
 
     useSchemaOrg([
         {
             '@type': 'CreativeWork',
-            'name': meta.title,
-            'description': meta.description,
+            'name': title,
+            'description': description,
             'image': isFilled.image(data.main_media) ? data.main_media.url : undefined,
             'dateCreated': isFilled.date(data.creation_date) ? data.creation_date : undefined,
-            'url': meta.canonicalUrl,
+            'url': canonicalUrl,
             'creator': { '@id': identityId },
             'keywords': doc.value.tags.length ? doc.value.tags.join(', ') : undefined,
             // No dedicated "video upload date" field in Prismic — `creation_date` is the closest
             // available approximation, same one used for the CreativeWork's own `dateCreated`.
             'video': hasVideo
                 ? defineVideo({
-                    name: embed.title || meta.title,
-                    description: meta.description,
+                    name: embed.title || title,
+                    description: description,
                     thumbnailUrl: embed.thumbnail_url || undefined,
                     uploadDate: isFilled.date(data.creation_date) ? data.creation_date : undefined,
                     embedUrl: embed.embed_url,
@@ -63,9 +66,7 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
         defineBreadcrumb({
             itemListElement: [
                 ...(meta.breadcrumb || []),
-                // The bare project title, not `meta.title` (which carries the " | site name" suffix
-                // used for the <title> tag — redundant/noisy as a breadcrumb label).
-                { name: data.title || meta.title, item: meta.canonicalUrl },
+                { name: title, item: canonicalUrl },
             ],
         }),
     ])

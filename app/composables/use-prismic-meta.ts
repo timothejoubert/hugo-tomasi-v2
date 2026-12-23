@@ -1,31 +1,18 @@
-import { computed, toRef } from 'vue'
-import type { MaybeRefOrGetter } from 'vue'
-import { asText, type ImageField, type KeyTextField, type RichTextField } from '@prismicio/client'
 import { joinURL } from 'ufo'
 import type { ReachableDocument } from '~/types/api'
 import { getFormattedLocale } from '~/composables/use-prismic-locale'
-import { ensureProtocol } from '~/utils/url'
-import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
 import type { PageMetaAlternateLink } from '~/composables/use-page-meta'
-import { MEDIA_PROVIDER } from '~/constants/media'
-import { stripUrlQuery } from '~/utils/prismic/media'
-
-interface PrismicDocumentPageData extends Record<string, unknown> {
-    meta_title?: KeyTextField
-    meta_description?: KeyTextField
-    meta_image?: ImageField
-    main_media?: ImageField
-    excerpt?: RichTextField
-}
-
-function richTextOrStringToText(field: string | RichTextField | undefined): string | undefined {
-    if (!field) return undefined
-    return typeof field === 'string' ? field : asText(field) || undefined
-}
+import { ensureProtocol } from '~/utils/url'
+import { getSchemaOrgPrimaryImageId } from '~/utils/schema-org'
+import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
+import { getPrismicMetaSource } from '#shared/prismic-meta'
+import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
 
 export interface PrismicMetaOptions {
     /** schema.org `WebPage` subtype for this route (e.g. `CollectionPage`, `AboutPage`). Omit to let `nuxt-schema-org` emit its default `WebPage` node. */
-    schemaOrgType?: string
+    schemaOrgType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ItemPage'
+    /** `@id` of the node this page is about (e.g. a `Person` or a `CreativeWork`). */
+    mainEntityId?: string
 }
 
 export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocument | null | undefined>, options: PrismicMetaOptions = {}) {
@@ -35,37 +22,28 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
     const generateImg = useImage()
     const route = useRoute()
 
-    const docData = computed(() => doc.value?.data as PrismicDocumentPageData | undefined)
+    // Already fetched by the schema.org plugin, read from the cache
+    const { data: setting } = usePrismicSettingsDocument()
 
-    const title = computed(() => {
-        const pageTitle = docData.value?.meta_title || docData.value?.title
-        return pageTitle ? `${pageTitle} | ${site.name}` : site.name
-    })
+    const source = computed(() => doc.value ? getPrismicMetaSource(doc.value) : undefined)
 
-    const description = computed(() => {
-        return docData.value?.meta_description
-            || richTextOrStringToText(docData.value?.excerpt)
-            || richTextOrStringToText(docData.value?.content as string | RichTextField | undefined)
-    })
+    const title = computed(() => source.value?.title ? `${source.value.title} | ${site.name}` : site.name)
+
+    // Never empty: the site description stands in for a page without one
+    const description = computed(() => source.value?.description || setting.value?.data.website_description || undefined)
 
     const image = computed(() => {
-        const imgUrl = docData.value?.meta_image?.url || docData.value?.main_media?.url
-        if (imgUrl) {
-            return generateImg(
-                stripUrlQuery(imgUrl),
-                { width: 1200, height: 700 },
-                { provider: MEDIA_PROVIDER, modifiers: { fit: 'crop' } },
-            )
-        }
-        else {
-            return joinURL(siteUrl, '/share.jpg')
-        }
+        const prismicImage = getPrismicImage(source.value?.image)
+        if (!prismicImage) return joinURL(siteUrl, '/share.jpg')
+
+        // Social crawlers don't all support AVIF/WebP, hence a forced JPEG, at the 1200×630 size Open Graph recommends
+        const { src, modifiers } = resolvePrismicImage(prismicImage, { width: 1200, height: 630, format: 'jpg', quality: 80 })
+
+        return generateImg(src, modifiers, { provider: 'imgix' })
     })
 
     const noindex = usePrismicPreviewRoute().isPreview
-    // route.path first: Prismic's own doc.url can't disambiguate types that map to more than one
-    // route (e.g. project pages are reachable from both home and archive), so it isn't reliable
-    // as a canonical URL — the actually-served route always is.
+    // The served route, not Prismic's doc.url: a type mapped to several routes can't be disambiguated from doc.url.
     const canonicalUrl = computed(() => joinURL(siteUrl, route.path || doc.value?.url || ''))
 
     const alternateLinks = computed<PageMetaAlternateLink[]>(() => {
@@ -83,17 +61,22 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
         })
     })
 
-    const { head } = usePageMeta({ title, description, image, canonicalUrl, alternateLinks, noindex })
+    const ogType = computed(() => source.value?.ogType ?? 'website')
+
+    const { head } = usePageMeta({ title, description, image, ogType, canonicalUrl, alternateLinks, noindex })
     useHead(head)
 
     if (options.schemaOrgType && !noindex.value) {
+        // Explicit `@id`: auto-numbered image ids (`#/schema/image/1`) point to different images from one page to another
+        const imageId = getSchemaOrgPrimaryImageId(canonicalUrl.value)
+
         useSchemaOrg([
+            defineImage({ '@id': imageId, 'url': image.value }),
+            // `name`, `description` and `url` are inherited by nuxt-schema-org from the head set above
             defineWebPage({
                 '@type': options.schemaOrgType,
-                'name': title.value,
-                'description': description.value,
-                'image': image.value,
-                'url': canonicalUrl.value,
+                'image': { '@id': imageId },
+                'mainEntity': options.mainEntityId ? { '@id': options.mainEntityId } : undefined,
             }),
         ])
     }

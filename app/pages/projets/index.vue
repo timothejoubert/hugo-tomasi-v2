@@ -1,20 +1,20 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { document } = await useFetchPage(prismicDocumentType.PROJECT_LISTING)
-usePrismicMeta(document, { schemaOrgType: 'CollectionPage' })
+const page = await useFetchPage(prismicDocumentType.PROJECT_LISTING)
 </script>
 
 <template>
     <VPageWrapper
-        :slices="document?.data.slices"
+        :page="page"
+        :meta="{ schemaOrgType: 'CollectionPage' }"
         class="grid-container"
     >
         <h1
             class="text-h1"
             :class="$style.title"
         >
-            {{ document?.data.title }}
+            {{ page.document?.data.title }}
         </h1>
         <VMainProjectListing />
     </VPageWrapper>

@@ -1,17 +1,16 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { document } = await useFetchPage(prismicDocumentType.HOME)
-usePrismicMeta(document)
+const page = await useFetchPage(prismicDocumentType.HOME)
 </script>
 
 <template>
     <VPageWrapper
-        :slices="document?.data.slices"
+        :page="page"
     >
         <VHeaderHome
-            v-if="document?.data"
-            :page-data="document.data"
+            v-if="page.document"
+            :page-data="page.document.data"
         />
     </VPageWrapper>
 </template>

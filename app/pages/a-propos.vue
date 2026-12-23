@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { prismicDocumentType } from '~~/shared/prismic-schema'
 
-const { document } = await useFetchPage(prismicDocumentType.ABOUT)
-usePrismicMeta(document, { schemaOrgType: 'AboutPage' })
+const page = await useFetchPage(prismicDocumentType.ABOUT)
+const document = computed(() => page.document)
 
 const { data: settings } = await usePrismicSettingsDocument()
 const socials = computed(() => settings.value?.data?.publisher_socials)
@@ -11,7 +11,8 @@ const email = computed(() => settings.value?.data?.publisher_email || '')
 
 <template>
     <VPageWrapper
-        :slices="document?.data.slices"
+        :page="page"
+        :meta="{ schemaOrgType: 'AboutPage' }"
         :class="$style.root"
     >
         <header

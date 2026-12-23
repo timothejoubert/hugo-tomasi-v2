@@ -2,30 +2,24 @@
 import { getRoutePath, prismicDocumentType } from '~~/shared/prismic-schema'
 
 const { t } = useI18n()
-const { document } = await useFetchPage(prismicDocumentType.PROJECT)
+const page = await useFetchPage(prismicDocumentType.PROJECT)
 
-const { title, description, canonicalUrl } = usePrismicMeta(document, { schemaOrgType: 'ItemPage' })
-
-if (document.value) {
-    usePrismicProjectSchemaOrg(document, {
-        title: title.value,
-        description: description.value,
-        canonicalUrl: canonicalUrl.value,
-        breadcrumb: [{ name: t('archive_page.heading'), item: getRoutePath(prismicDocumentType.PROJECT_LISTING) }],
-    })
-}
+usePrismicProjectSchemaOrg(() => page.document, {
+    breadcrumb: [{ name: t('archive_page.heading'), item: getRoutePath(prismicDocumentType.PROJECT_LISTING) }],
+})
 
 const { data: otherProjects } = usePrismicFetchDocumentListing(prismicDocumentType.PROJECT)
-const filteredOtherProjects = computed(() => otherProjects.value?.filter(p => p.uid !== document.value?.uid))
+const filteredOtherProjects = computed(() => otherProjects.value?.filter(p => p.uid !== page.document?.uid))
 </script>
 
 <template>
     <VPageWrapper
-        :slices="document?.data.slices"
+        :page="page"
+        :meta="{ schemaOrgType: 'ItemPage' }"
     >
         <LazyVProjectHeader
-            v-if="document"
-            :document="document"
+            v-if="page.document"
+            :document="page.document"
         />
         <template #after>
             <VProjectsCarousel

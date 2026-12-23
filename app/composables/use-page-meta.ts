@@ -3,6 +3,7 @@ import type { MaybeRefOrGetter } from 'vue'
 import { truncate } from '~/utils/string/truncate'
 import { ensureProtocol } from '~/utils/url'
 import { joinURL } from 'ufo'
+import { getOgLocale } from '~/utils/i18n/og-locale'
 
 export interface PageMetaAlternateLink {
     locale: string
@@ -13,6 +14,8 @@ export interface PageMetaOptions {
     title?: MaybeRefOrGetter<string | null | undefined>
     description?: MaybeRefOrGetter<string | null | undefined>
     image?: MaybeRefOrGetter<string | undefined>
+    /** Open Graph object type, e.g. `article` for a project case study. Defaults to `website`. */
+    ogType?: MaybeRefOrGetter<'website' | 'article' | undefined>
     siteName?: MaybeRefOrGetter<string | undefined>
     noindex?: MaybeRefOrGetter<boolean | undefined>
     canonicalUrl?: MaybeRefOrGetter<string | null | undefined>
@@ -21,7 +24,7 @@ export interface PageMetaOptions {
 
 /**
  * Generic page meta/head builder, independent from any CMS.
- * Backend-specific composables (e.g. useRoadizMeta) should resolve their own
+ * Backend-specific composables (e.g. usePrismicMeta) should resolve their own
  * title/description/image/etc. and pass them here as default options.
  */
 export function usePageMeta(options: PageMetaOptions = {}) {
@@ -31,10 +34,12 @@ export function usePageMeta(options: PageMetaOptions = {}) {
     const title = computed(() => toValue(options.title) || '')
     const description = computed(() => toValue(options.description) || '')
     const truncatedDescription = computed(() => truncate(description.value, 160))
-    const image = computed(() => toValue(options.image) || joinURL(ensureProtocol(runtimeConfig.app.cdnUrl || runtimeConfig.public.site.url), '/share.jpg'))
+    const image = computed(() => toValue(options.image) || joinURL(ensureProtocol(runtimeConfig.app.cdnURL || runtimeConfig.public.site.url), '/share.jpg'))
     const siteName = computed(() => toValue(options.siteName) || runtimeConfig.public.site.name || '')
     const noindex = computed(() => !!toValue(options.noindex))
     const canonicalUrl = computed(() => toValue(options.canonicalUrl) || undefined)
+    const ogType = computed(() => toValue(options.ogType) || 'website')
+    const ogLocale = computed(() => getOgLocale($i18n.locale.value))
 
     const link = computed<ReactiveHead['link']>(() => {
         const links: NonNullable<ReactiveHead['link']> = []
@@ -76,7 +81,8 @@ export function usePageMeta(options: PageMetaOptions = {}) {
             // The client side update is required for the share on iOS Safari feature
             // to have the correct meta data when sharing.
             { name: 'description', content: truncatedDescription.value },
-            { property: 'og:type', content: 'website' },
+            { property: 'og:type', content: ogType.value },
+            { property: 'og:locale', content: ogLocale.value },
             { property: 'og:title', content: title.value },
             { property: 'og:site_name', content: siteName.value },
             { property: 'og:description', content: truncatedDescription.value },

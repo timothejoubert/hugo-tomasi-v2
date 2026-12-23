@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { NuxtError } from 'nuxt/app'
+import { getRoutePath, prismicDocumentType } from '~~/shared/prismic-schema'
 
 const { error } = defineProps<{
     error: NuxtError
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const isServerError = computed(() => String(error.statusCode)?.startsWith('5')) // 50x errors
 const title = computed(() => {
@@ -34,10 +35,14 @@ const errorMessage = computed(() => import.meta.dev ? error.message : undefined)
 
 useHead({
     title: title.value,
+    htmlAttrs: { lang: locale },
 })
 
+const homePath = getRoutePath(prismicDocumentType.HOME)
+
+// The link keeps its href (new tab, copy); a plain click leaves the error page by clearing the error
 function goToHome() {
-    clearError({ redirect: '/' })
+    clearError({ redirect: homePath })
 }
 
 function reload() {
@@ -46,6 +51,8 @@ function reload() {
 </script>
 
 <template>
+    <VSkipLink />
+    <VMainNav />
     <VPageWrapper>
         <VErrorContent
             :title="title"
@@ -55,20 +62,21 @@ function reload() {
         >
             <button
                 v-if="isServerError"
+                type="button"
                 :class="$style.button"
                 @click="reload"
             >
                 {{ $t('refresh') }}
             </button>
-            <button
+            <NuxtLink
                 v-else
+                :to="homePath"
                 :class="$style.button"
-                @click="goToHome"
+                @click.prevent="goToHome"
             >
                 {{ $t('back_home') }}
-            </button>
+            </NuxtLink>
         </VErrorContent>
-        <VMainNav />
     </VPageWrapper>
 </template>
 
@@ -80,6 +88,7 @@ function reload() {
     background-color: var(--color-surface);
     color: var(--color-content);
     cursor: pointer;
+    text-decoration: none;
 
     @supports (corner-shape: squircle) {
         border-radius: 24px;
