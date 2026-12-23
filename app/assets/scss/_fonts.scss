@@ -19,6 +19,28 @@
     font-weight: 200 800;
 }
 
+// System font shown while PP Fraktion Sans loads, given the same width and height so the text doesn't move at the swap.
+// Overrides = PP Fraktion Sans metrics (ascent 100.6%, descent 19.4%, gap 28.6%) / size-adjust. Safari ignores the vertical ones.
+@font-face {
+    ascent-override: 102.8%;
+    descent-override: 19.8%;
+    font-family: $fraktion-sans-name-fallback;
+    font-weight: 200 500;
+    line-gap-override: 29.2%;
+    size-adjust: 97.8%;
+    src: local('Arial'), local('Roboto');
+}
+
+@font-face {
+    ascent-override: 107.5%;
+    descent-override: 20.7%;
+    font-family: $fraktion-sans-name-fallback;
+    font-weight: 501 800;
+    line-gap-override: 30.6%;
+    size-adjust: 93.6%;
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+}
+
 body {
     font-family: #{$fraktion-sans-family};
 }

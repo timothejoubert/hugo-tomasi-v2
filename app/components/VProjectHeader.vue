@@ -128,8 +128,12 @@ const IMAGE_SOURCES = [
     padding: 0;
     margin: 12px 0 0;
     gap: 10px;
-    grid-column: 1 / span 8;
+    grid-column: 1 / -1;
     list-style: none;
+
+    @include media('>=md') {
+        grid-column: 1 / span 8;
+    }
 }
 
 .media {
