@@ -20,9 +20,9 @@ propre au site, en complément des conventions de `../home/docs/`.
 
 ## Branches et déploiement
 
-- La branche de travail est `rewrite-nuxt4` (pas de `develop`). `main` la reçoit
-  par fusion ; `legacy-nuxt3` garde l'ancien site Nuxt 3.
-- Un push sur `rewrite-nuxt4` déploie https://hugo-tomasi.netlify.app.
+- La branche de travail est `main` (pas de `develop`). `legacy-nuxt3` garde
+  l'ancien site Nuxt 3.
+- Un push sur `main` déploie https://hugo-tomasi.netlify.app.
 - `hugotomasi.com` sert encore l'ancien WordPress : le domaine, chez le
   client, basculera une fois le contenu de la v2 rempli.
 - Rendu hybride : Netlify lance `pnpm build` (`netlify.toml`), pas
