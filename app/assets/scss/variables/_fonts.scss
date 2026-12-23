@@ -1,0 +1,20 @@
+$fraktion-sans-name: 'PP Fraktion Sans';
+$fraktion-sans-name-fallback: '#{$fraktion-sans-name} fallback';
+$fraktion-sans-family: $fraktion-sans-name, $fraktion-sans-name-fallback, sans-serif;
+$fraktion-mono-name: 'PP Fraktion Mono';
+$fraktion-mono-name-fallback: '#{$fraktion-mono-name} fallback';
+$fraktion-mono-family: $fraktion-mono-name, $fraktion-mono-name-fallback, monospace;
+$font-weight: (
+    thin: 100,
+    hairline: 100,
+    extralight: 200,
+    ultralight: 200,
+    light: 300,
+    regular: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
+    extrabold: 800,
+    black: 900,
+    heavy: 900,
+);

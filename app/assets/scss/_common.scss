@@ -1,0 +1,41 @@
+@use "mixins/typography" as *;
+@use 'variables/fonts.scss' as *;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --v-main-nav-min-height: 65px;
+    --common-border-radius: 19px;
+
+    margin: initial;
+    font-family: $fraktion-sans-family;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--color-content, currentColor);
+    outline-offset: 6px;
+}
+
+.visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    margin: -1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// stylelint-disable-next-line selector-id-pattern -- id set by Nuxt
+#__nuxt {
+    // To set footer at the bottom of the page when content is not enough to fill the viewport
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}

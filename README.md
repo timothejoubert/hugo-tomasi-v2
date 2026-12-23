@@ -1,62 +1,47 @@
-# Nuxt 3 Prismic starter
+# Hugo Tomasi
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Portfolio de Hugo Tomasi, motion designer, monteur et réalisateur. Nuxt 4 +
+[Prismic](https://prismic.io), hébergé sur Netlify. Gestionnaire de paquets :
+**pnpm**. Version de Node : `.nvmrc`.
 
---- 
-
-## Prismic stater roadmap
-
-### Init project
+## Setup
 
 ```bash
-npx nuxi@latest init hugo-tomasi-v2
-cd hugo-tomasi-v2
-npx @slicemachine/init@latest --repository hugo-tomasi-v2
-npm run slicemachine
+cp .env.sample .env
+pnpm install
+pnpm dev
 ```
 
-### Local setup
-* Clone skeleton project [Nuxt | Prismic starter](https://github.com/timothejoubert/nuxt-prismic-skeleton)
-* Update .env file from .sample.env (PRISMIC_REPOSITORY_NAME)
-* Init Slice machine in local (npx @slicemachine/init@latest --repository [repo-name])
-* Push on your github repo
-* Sync slice_model data on prismic repo from local slice machine
+## Variables d'environnement
 
-### Preprod on netlify
-* Login in your Netlify account
-* Sync your github repo
-* Customize your domain name
-* Add your environment variables in "site settings"
+`.env.sample` est le modèle versionné. `.env` (local) et `.env.netlify`
+(valeurs de production) sont ignorés par git.
 
-### Webhook
-If your are creating a Static Website add a webhook for generate the app each time Prismic data is updated. [Prismic tuto](https://prismic.io/docs/webhooks) | [Netlify build hook page](https://app.netlify.com/sites/hugo-tomasi/settings/deploys#build-hooks)
+| Variable | Rôle |
+| --- | --- |
+| `NUXT_PUBLIC_SITE_NAME` | Nom du site (SEO, schema.org) |
+| `NUXT_PUBLIC_SITE_URL` | URL canonique |
+| `NUXT_PUBLIC_SITE_ENV` | `production` active l'indexation et le sitemap |
+| `NUXT_PUBLIC_ANALYTICS_CLOUDFLARE_TOKEN` | Optionnel : sans lui, le script Cloudflare Web Analytics n'est pas injecté |
+| `PRISMIC_ACCESS_TOKEN` | Optionnel : lecture par les scripts si le repository Prismic est privé |
+| `PRISMIC_WRITE_TOKEN` | Scripts de migration uniquement |
 
-### Preview 
-Not 
-* Setup preview in prismic setting BO (add name, domain and path to the preview in prismic settings)
-* Add the cdn link in header script and the preview path url in nuxt.config.js
-```
-script: [
-    {
-        src: `https://static.cdn.prismic.io/prismic.js?new=true&repo=${process.env.PRISMIC_REPOSITORY_NAME}`,
-        defer: true,
-    },
-],
-prismic: {
-    preview: process.env.PREVIEW_PATH
-}
-```
+## Commandes
 
-### Redirection
-* Create netlify.toml file in static folder with specific rules [Netlify tuto](https://docs.netlify.com/routing/redirects/)
+Scripts : `package.json`. Les moins évidents :
 
----
+- `pnpm build` produit le site dans `dist/` ; c'est la commande de Netlify,
+  pas `pnpm generate` (raison dans `AGENTS.md`).
+- `pnpm type-gen` régénère `prismicio-types.d.ts` et les routes de
+  `prismic.config.json`.
+- `pnpm prismic:backup` copie tous les documents Prismic dans
+  `backup/prismic/<date>/`, ignoré par git.
 
-## Editorial sticky note
+La collection `bruno/` contient des requêtes prêtes à l'emploi sur l'API Prismic.
 
-* Set image meta date (alt, copyright, dimension...)
-* Set data in document meta tab
+## Documentation
 
-#### Project specifications
-Tags:
-- Project tag are filtered by prefixing with 'Project:' or 'Projet:'
+- Détails pour reprendre le projet (et pour les agents) : `AGENTS.md`.
+- Accessibilité : `docs/accessibility-audit.md`.
+- Reste à faire : `TODO.md`.
+- Conventions (front, Nuxt, Prismic) : repo `home`, `docs/`.

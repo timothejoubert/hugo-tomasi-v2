@@ -1,0 +1,44 @@
+{
+  "description": "IntroductionSlice",
+  "id": "introduction_slice",
+  "name": "IntroductionSlice",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/hugo-tomasi-v2/shared-slices/introduction_slice/default/c7e1086c6c0e19589a728225cb902ff9c13da03b.png?auto=compress%2Cformat",
+      "items": {
+        "medias": {
+          "config": {
+            "label": "Medias",
+            "placeholder": "",
+            "select": "media"
+          },
+          "type": "Link"
+        }
+      },
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "content": {
+          "config": {
+            "allowTargetBlank": false,
+            "label": "content",
+            "placeholder": "",
+            "single": "strong,em"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

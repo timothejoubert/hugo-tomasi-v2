@@ -1,0 +1,53 @@
+@use './mixins/typography' as *;
+@use './mixins/font-size-fluid' as *;
+@use './mixins/include-media' as *;
+
+// Heading
+.text-h1 {
+    @include text-h1;
+
+    @include font-size-fluid((xs: 48px, xl: 90px));
+}
+
+.text-h2 {
+    @include text-h2;
+
+    @include font-size-fluid((xs: 32px, xl: 68px));
+}
+
+.text-h3 {
+    @include text-h3;
+
+
+    @include font-size-fluid((xs: 28px, xl: 58px));
+}
+
+.text-h4 {
+    @include text-h4;
+
+    @include font-size-fluid((xs: 24px, xl: 36px));
+}
+
+.text-h5 {
+    @include text-h5;
+
+    @include font-size-fluid((xs: 18px, xl: 24px));
+}
+
+.text-overtitle {
+    @include text-overtitle;
+
+    @include font-size-fluid((xs: 14px, xl: 18px));
+}
+
+.text-body {
+    @include text-body;
+
+    @include font-size-fluid((xs: 15px, xl: 18px));
+}
+
+.text-body-xs {
+    @include text-body;
+
+    @include font-size-fluid((xs: 13px, xl: 14px));
+}

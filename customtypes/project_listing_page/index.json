@@ -1,24 +1,30 @@
 {
   "format": "page",
   "id": "project_listing_page",
-  "label": "Project listing page",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "title": {
-        "type": "Text",
         "config": {
           "label": "Title",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
+      },
+      "excerpt": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Excerpt",
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
+          "placeholder": ""
+        },
+        "type": "StructuredText"
       },
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {}
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO & Metadata": {
@@ -48,5 +54,8 @@
         "type": "Text"
       }
     }
-  }
+  },
+  "label": "Project listing page",
+  "repeatable": false,
+  "status": true
 }

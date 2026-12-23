@@ -1,0 +1,36 @@
+@use 'mixins/grid' as *;
+@use 'mixins/include-media' as *;
+
+.slice-container {
+    @include grid-container(true);
+
+    &--fullwidth {
+        --grid-container-padding-inline: 0;
+    }
+
+    &--xs {
+        margin-block: 42px;
+    }
+
+    &--xl {
+        margin-block: 78px;
+    }
+
+    &--xxl {
+        margin-block: 138px;
+    }
+
+    @include media('>=md') {
+        &--xs {
+            margin-block: 72px;
+        }
+
+        &--xl {
+            margin-block: 208px;
+        }
+
+        &--xxl {
+            margin-block: 308px;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+@use 'sass:map';
+@use 'sass:math';
+@use './include-media' as *;
+@use '../variables/fonts.scss' as *;
+
+// HEADING
+@mixin text-h1 {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, bold);
+    letter-spacing: -0.1%;
+    line-height: 1.1;
+}
+
+@mixin text-h2 {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, bold);
+    letter-spacing: -0.1%;
+    line-height: 1.2;
+}
+
+@mixin text-h3 {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, bold);
+    line-height: 1.2;
+}
+
+@mixin text-h4 {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, bold);
+    line-height: 1.2;
+}
+
+@mixin text-h5 {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, regular);
+    line-height: 1.2;
+}
+
+@mixin text-overtitle {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, regular);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+@mixin text-body {
+    font-family: $fraktion-sans-family;
+    font-weight: map.get($font-weight, regular);
+    line-height: 1.4;
+}
