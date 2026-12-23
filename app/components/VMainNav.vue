@@ -51,99 +51,104 @@ const siteName = computed(() => runtimeConfig.public.site.name)
 </script>
 
 <template>
-    <nav
-        role="navigation"
-        :aria-label="$t('main_nav.aria_label')"
+    <header
+        role="banner"
         :class="$style.root"
     >
-        <VPrismicLink
-            :to="homePagePath"
-            :class="$style.logo"
-            @mouseenter="hoveredHref = siteNameKey"
-            @mouseleave="hoveredHref = null"
-            @focus="hoveredHref = siteNameKey"
-            @blur="hoveredHref = null"
+        <nav
+            role="navigation"
+            :aria-label="$t('main_nav.aria_label')"
+            :class="$style.nav"
         >
-            <span class="visually-hidden">{{ siteName }}</span>
-            <VAnimatedText
-                :content="siteName"
-                :revealed="hoveredHref === siteNameKey"
-                swap
-            />
-        </VPrismicLink>
-        <div :class="$style.end">
-            <ul
-                v-if="_links?.length"
-                :class="$style.list"
+            <VPrismicLink
+                :to="homePagePath"
+                :class="$style.logo"
+                @mouseenter="hoveredHref = siteNameKey"
+                @mouseleave="hoveredHref = null"
+                @focus="hoveredHref = siteNameKey"
+                @blur="hoveredHref = null"
             >
-                <li
-                    v-for="link in _links"
-                    :key="link?.href"
-                    :class="$style.item"
-                >
-                    <slot
-                        :url="link.href"
-                        :label="link.label"
-                    >
-                        <VPrismicLink
-                            :to="link.href"
-                            :class="$style.link"
-                            :target="link.target"
-                            :rel="link.rel"
-                            @mouseenter="hoveredHref = link.href"
-                            @mouseleave="hoveredHref = null"
-                            @focus="hoveredHref = link.href"
-                            @blur="hoveredHref = null"
-                        >
-                            <span class="visually-hidden">{{ link.label }}</span>
-                            <VAnimatedText
-                                :content="link.label"
-                                :revealed="hoveredHref === link.href"
-                                swap
-                            />
-                        </VPrismicLink>
-                    </slot>
-                </li>
-            </ul>
-            <div
-                v-if="alternateLocales.length"
-                :class="$style['lang-switch']"
-                @focusout="closeLangSwitch"
-                @keydown.escape="closeLangSwitch"
-            >
-                <button
-                    type="button"
-                    :class="$style['lang-switch__current']"
-                    aria-haspopup="listbox"
-                    :aria-expanded="isLangSwitchOpen"
-                    :aria-label="$t('lang_switch.aria_label')"
-                    @click="isLangSwitchOpen = !isLangSwitchOpen"
-                >
-                    {{ getFormattedLocale(locale) }}
-                    <VIcon name="material-symbols:keyboard-arrow-down" />
-                </button>
+                <span class="visually-hidden">{{ siteName }}</span>
+                <VAnimatedText
+                    :content="siteName"
+                    :revealed="hoveredHref === siteNameKey"
+                    swap
+                />
+            </VPrismicLink>
+            <div :class="$style.end">
                 <ul
-                    v-show="isLangSwitchOpen"
-                    :class="$style['lang-switch__list']"
-                    role="listbox"
+                    v-if="_links?.length"
+                    :class="$style.list"
                 >
                     <li
-                        v-for="altLocale in alternateLocales"
-                        :key="altLocale.code"
-                        role="option"
+                        v-for="link in _links"
+                        :key="link?.href"
+                        :class="$style.item"
                     >
-                        <NuxtLink
-                            :to="switchLocalePath(altLocale.code)"
-                            :aria-label="$t('lang_switch.link_aria_label', { locale: getFormattedLocale(altLocale.code) })"
-                            @click="closeLangSwitch"
+                        <slot
+                            :url="link.href"
+                            :label="link.label"
                         >
-                            {{ getFormattedLocale(altLocale.code) }}
-                        </NuxtLink>
+                            <VPrismicLink
+                                :to="link.href"
+                                :class="$style.link"
+                                :target="link.target"
+                                :rel="link.rel"
+                                @mouseenter="hoveredHref = link.href"
+                                @mouseleave="hoveredHref = null"
+                                @focus="hoveredHref = link.href"
+                                @blur="hoveredHref = null"
+                            >
+                                <span class="visually-hidden">{{ link.label }}</span>
+                                <VAnimatedText
+                                    :content="link.label"
+                                    :revealed="hoveredHref === link.href"
+                                    swap
+                                />
+                            </VPrismicLink>
+                        </slot>
                     </li>
                 </ul>
+                <div
+                    v-if="alternateLocales.length"
+                    :class="$style['lang-switch']"
+                    @focusout="closeLangSwitch"
+                    @keydown.escape="closeLangSwitch"
+                >
+                    <button
+                        type="button"
+                        :class="$style['lang-switch__current']"
+                        aria-haspopup="listbox"
+                        :aria-expanded="isLangSwitchOpen"
+                        :aria-label="$t('lang_switch.aria_label')"
+                        @click="isLangSwitchOpen = !isLangSwitchOpen"
+                    >
+                        {{ getFormattedLocale(locale) }}
+                        <VIcon name="material-symbols:keyboard-arrow-down" />
+                    </button>
+                    <ul
+                        v-show="isLangSwitchOpen"
+                        :class="$style['lang-switch__list']"
+                        role="listbox"
+                    >
+                        <li
+                            v-for="altLocale in alternateLocales"
+                            :key="altLocale.code"
+                            role="option"
+                        >
+                            <NuxtLink
+                                :to="switchLocalePath(altLocale.code)"
+                                :aria-label="$t('lang_switch.link_aria_label', { locale: getFormattedLocale(altLocale.code) })"
+                                @click="closeLangSwitch"
+                            >
+                                {{ getFormattedLocale(altLocale.code) }}
+                            </NuxtLink>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 </template>
 
 <style lang="scss" module>
@@ -151,25 +156,17 @@ const siteName = computed(() => runtimeConfig.public.site.name)
     position: sticky;
     z-index: 101;
     top: 0;
+    filter: invert(1);
+    mix-blend-mode: difference;
+}
+
+.nav {
     display: flex;
     min-height: var(--v-main-nav-min-height);
     align-items: center;
     justify-content: space-between;
-    filter: invert(1);
     gap: 24px;
-    mix-blend-mode: difference;
     padding-inline: var(--grid-margin);
-
-    // bluured background not working with mix-blend-mode: difference; or filter: invert(1); effect
-    // &::before {
-    //     position: absolute;
-    //     display: block;
-    //     backdrop-filter: blur(.0625rem);
-    //     content: "";
-    //     inset: 0;
-    //     mask-image: radial-gradient(closest-side, #000 40%, #0000);
-    //     pointer-events: none;
-    // }
 }
 
 .logo {

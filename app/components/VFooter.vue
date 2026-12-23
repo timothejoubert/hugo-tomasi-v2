@@ -14,6 +14,7 @@ const credits = computed(() => setting.value?.data?.credits)
         :id="SKIP_LINKS.footer.elementId"
         :class="$style.root"
         class="text-body-xs"
+        role="contentinfo"
     >
         <div
             :class="$style.infos"
