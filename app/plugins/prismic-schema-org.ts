@@ -33,6 +33,14 @@ export default defineNuxtPlugin(async () => {
             name: site.name || undefined,
             description: setting.value?.website_description || undefined,
             image: isFilled.image(setting.value?.website_logo) ? setting.value.website_logo.url : undefined,
+            // Who made the site, not its content. Same `@id` as the Person node of that portfolio
+            creator: {
+                '@type': 'Person',
+                '@id': 'https://timothejoubert.netlify.app/#identity',
+                'name': 'Timothé Joubert',
+                'jobTitle': 'Développeur front-end',
+                'url': 'https://timothejoubert.netlify.app/',
+            },
         }),
     ])
 })
