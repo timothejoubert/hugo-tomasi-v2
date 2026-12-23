@@ -73,6 +73,7 @@ defineProps<{
                     v-for="project in projects"
                     :key="project.uid"
                     :project="project"
+                    :title-tag="title ? 'h3' : 'h2'"
                     :class="[$style.card, isDragging && $style['card--dragging']]"
                     wrapper="li"
                 />

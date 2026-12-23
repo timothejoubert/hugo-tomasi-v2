@@ -6,6 +6,7 @@ import { getRoutePath } from '~~/shared/prismic-schema'
 const props = defineProps<{
     project: ProjectPageDocument
     wrapper?: VWrapperElement
+    titleTag?: 'h2' | 'h3'
     titleClass?: string
 }>()
 
@@ -26,7 +27,8 @@ const img = computed(() => data.value?.main_media)
         :wrapper="wrapper || 'div'"
         :class="$style.root"
     >
-        <h2
+        <component
+            :is="titleTag || 'h2'"
             v-if="data.title"
             :class="[$style.title, titleClass]"
         >
@@ -36,7 +38,7 @@ const img = computed(() => data.value?.main_media)
             >
                 {{ data.title }}
             </VPrismicLink>
-        </h2>
+        </component>
         <div :class="$style['image-wrapper']">
             <VPrismicImage
                 v-if="img"
@@ -146,6 +148,10 @@ const img = computed(() => data.value?.main_media)
             opacity: 1;
         }
     }
+
+    .root:has(.link:focus-visible) & {
+        opacity: 1;
+    }
 }
 
 .tags {
@@ -167,7 +173,8 @@ const img = computed(() => data.value?.main_media)
     transition-delay: calc(var(--v-tag-index, 0) * 30ms);
     translate: 0 8px;
 
-    .root:hover & {
+    .root:hover &,
+    .root:has(.link:focus-visible) & {
         opacity: 1;
         translate: 0 0;
     }
