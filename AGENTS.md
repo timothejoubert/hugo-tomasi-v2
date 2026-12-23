@@ -25,15 +25,17 @@ propre au site, en complément des conventions de `../home/docs/`.
 - Un push sur `main` déploie https://hugo-tomasi.netlify.app.
 - `hugotomasi.com` sert encore l'ancien WordPress : le domaine, chez le
   client, basculera une fois le contenu de la v2 rempli.
-- Rendu hybride : Netlify lance `pnpm build` (`netlify.toml`), pas
-  `pnpm generate`. Les pages sont prérendues par le crawler, mais `/preview`
-  et `/slice-simulator` ont besoin de la Netlify Function que seul `build`
-  produit.
+- Site statique : Netlify lance `pnpm generate` (`netlify.toml`), sans
+  Netlify Function. Un contenu publié n'apparaît qu'après un build, lancé par
+  un webhook Prismic.
+- `/preview` et `/slice-simulator` sont des pages statiques qui travaillent
+  dans le navigateur. Tester un changement de preview sur `pnpm generate`
+  servi en local, pas seulement avec `pnpm dev`.
 
 ## Vérifier un changement
 
 `pnpm lint`, `pnpm typecheck` et `pnpm test` passent sans erreur, puis
-`pnpm build`, qui lit le vrai repository Prismic.
+`pnpm generate`, qui lit le vrai repository Prismic.
 
 Une vidéo YouTube qui refuse de jouer (erreur 150) sur `127.0.0.1` n'est pas
 forcément cassée : le showreel de l'accueil n'y démarre pas, mais joue depuis

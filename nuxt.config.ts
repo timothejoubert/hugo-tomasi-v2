@@ -109,11 +109,6 @@ export default defineNuxtConfig({
                 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
             },
         },
-        // Prismic preview resolution and the Slice Simulator both need a live server on every
-        // request (draft content, postMessage payloads from the Page Builder) — excluded from
-        // prerendering so they're served by the Netlify Function instead of a build-time HTML file.
-        [`${PREVIEW_PATH}/**`]: { prerender: false },
-        '/slice-simulator/**': { prerender: false },
     },
 
     experimental: {
@@ -122,18 +117,12 @@ export default defineNuxtConfig({
 
     compatibilityDate: '2025-07-15',
     nitro: {
-        // Hybrid rendering: static pages are still prerendered at build time (crawled from '/'),
-        // but /preview and /slice-simulator (excluded above via routeRules) are served on demand
-        // by the Netlify Function this preset generates.
-        preset: 'netlify',
+        // Pinned so `pnpm generate` outputs the same directory (dist) locally and on Netlify,
+        // instead of relying on Nitro's env-based detection (only active on Netlify's build servers).
+        preset: 'netlify-static',
         prerender: {
-            // `nuxt generate` enables link-crawling automatically; plain `nuxt build` (needed here
-            // for the Netlify Function to exist) doesn't, so it has to be turned on explicitly to
-            // keep prerendering every static page reachable from '/'.
-            crawlLinks: true,
-            // '/' seeds the crawler (it normally defaults to this, but setting `routes` explicitly
-            // overrides that default). llms.txt isn't linked from anywhere in the app.
-            routes: ['/', '/llms.txt'],
+            // Linked from no page. The preview and the slice simulator do their work in the browser.
+            routes: ['/', '/llms.txt', PREVIEW_PATH, '/slice-simulator'],
             // Redirect routes (aliases, old site) must NOT be prerendered: their meta-refresh stub `.html`
             // would shadow the real redirect rule Netlify reads from `_redirects`.
             ignore: [(path: string) => path in redirects],

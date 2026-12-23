@@ -30,8 +30,8 @@ pnpm dev
 
 Scripts : `package.json`. Les moins évidents :
 
-- `pnpm build` produit le site dans `dist/` ; c'est la commande de Netlify,
-  pas `pnpm generate` (raison dans `AGENTS.md`).
+- `pnpm generate` produit le site statique dans `dist/` ; c'est la commande de
+  Netlify.
 - `pnpm type-gen` régénère `prismicio-types.d.ts` et les routes de
   `prismic.config.json`.
 - `pnpm prismic:backup` copie tous les documents Prismic dans
