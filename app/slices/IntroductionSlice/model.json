@@ -10,14 +10,6 @@
       "id": "default",
       "imageUrl": "https://images.prismic.io/hugo-tomasi-v2/shared-slices/introduction_slice/default/c7e1086c6c0e19589a728225cb902ff9c13da03b.png?auto=compress%2Cformat",
       "items": {
-        "medias": {
-          "config": {
-            "label": "Ancien champ, à ne plus remplir",
-            "placeholder": "",
-            "select": "media"
-          },
-          "type": "Link"
-        },
         "image": {
           "config": {
             "label": "Image",

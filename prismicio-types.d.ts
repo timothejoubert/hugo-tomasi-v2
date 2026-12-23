@@ -821,16 +821,6 @@ export interface IntroductionSliceSliceDefaultPrimary {
  */
 export interface IntroductionSliceSliceDefaultItem {
 	/**
-	 * Ancien champ, à ne plus remplir field in *IntroductionSlice → Items*
-	 *
-	 * - **Field Type**: Link to Media
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: introduction_slice.items[].medias
-	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
-	 */
-	medias: prismic.LinkToMediaField<prismic.FieldState, never>;
-	
-	/**
 	 * Image field in *IntroductionSlice → Items*
 	 *
 	 * - **Field Type**: Image
@@ -883,16 +873,6 @@ export interface MarqueeSliceSliceDefaultPrimary {
  * Primary content in *MarqueeSlice → Items*
  */
 export interface MarqueeSliceSliceDefaultItem {
-	/**
-	 * Ancien champ, à ne plus remplir field in *MarqueeSlice → Items*
-	 *
-	 * - **Field Type**: Link to Media
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: marquee_slice.items[].media
-	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
-	 */
-	media: prismic.LinkToMediaField<prismic.FieldState, never>;
-	
 	/**
 	 * Image field in *MarqueeSlice → Items*
 	 *

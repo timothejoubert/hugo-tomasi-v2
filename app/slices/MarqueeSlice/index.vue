@@ -6,12 +6,7 @@ const props = defineProps(getSliceComponentProps<Content.MarqueeSliceSlice>(['sl
 const ROW_LENGTH = 7
 
 const mediaListRow = computed(() => {
-    // shortcut: `media` is the former link to media field, drop it once every image is in `image`
-    const medias = props.slice.items.flatMap(({ image, media }) => {
-        const former = isFilled.linkToMedia(media) ? media : undefined
-        const field = isFilled.image(image) ? image : former
-        return field ? [field] : []
-    })
+    const medias = props.slice.items.map(item => item.image).filter(image => isFilled.image(image))
 
     return Array.from({ length: Math.ceil(medias.length / ROW_LENGTH) }, (_, row) =>
         medias.slice(row * ROW_LENGTH, (row + 1) * ROW_LENGTH))
