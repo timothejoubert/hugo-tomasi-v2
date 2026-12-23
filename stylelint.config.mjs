@@ -8,10 +8,18 @@ export default {
     plugins: ['@stylistic/stylelint-plugin'],
     // https://stylelint.io/user-guide/configuration
     rules: {
-        // stylelint core dropped formatting rules (indentation included) in v15;
-        // @stylistic/stylelint-plugin restores it. 4 spaces = the convention already
-        // declared in .editorconfig for CSS/SCSS (incl. <style> blocks in .vue).
+        // v6 reads SCSS (files and <style lang="scss"> blocks) under its own scss/ namespace
         '@stylistic/indentation': 4,
+        '@stylistic/scss/indentation': 4,
+        // Replace .editorconfig: LF line endings, no BOM, no trailing spaces, final newline
+        '@stylistic/linebreaks': 'unix',
+        '@stylistic/unicode-bom': 'never',
+        '@stylistic/no-eol-whitespace': true,
+        '@stylistic/no-missing-end-of-source-newline': true,
+        '@stylistic/scss/linebreaks': 'unix',
+        '@stylistic/scss/unicode-bom': 'never',
+        '@stylistic/scss/no-eol-whitespace': true,
+        '@stylistic/scss/no-missing-end-of-source-newline': true,
         'no-descending-specificity': null,
         'at-rule-no-unknown': null,
         'scss/at-rule-no-unknown': true,
@@ -58,6 +66,7 @@ export default {
         './dist/**/*.css',
         '.agents/**', // vendored third-party skill scripts, not project code
         '.claude/**', // vendored third-party skill scripts, not project code
+        'backup/**',
         'old-site-hugotomasi/**', // mirror of the previous WordPress site, kept for migration reference only
     ],
 }
