@@ -5,16 +5,16 @@ defineProps<{
 
 const { copy, copied } = useClipboard()
 const isCtaHovered = ref(false)
-
 </script>
+
 <template>
     <button
         v-if="content"
         :class="$style.root"
+        class="text-h4"
         @click="copy(content)"
         @mouseenter="isCtaHovered = true"
         @mouseleave="isCtaHovered = false"
-        class="text-h4"
     >
         <VAnimatedText
             :content="content"
@@ -33,8 +33,8 @@ const isCtaHovered = ref(false)
         </Transition>
     </button>
 </template>
-<style lang="scss" module>
 
+<style lang="scss" module>
 .root {
     position: relative;
     border: initial;
@@ -55,6 +55,7 @@ const isCtaHovered = ref(false)
     translate: 100% 0;
 }
 </style>
+
 <style lang="scss">
 .indicator-enter-active,
 .indicator-leave-active {

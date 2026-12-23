@@ -18,7 +18,7 @@ const credits = computed(() => setting.value?.data?.credits)
         >
             <span
                 :class="$style.copyright"
-            >© {{ siteName }} {{ new Date().getFullYear() }}</span>
+            >©&nbsp;{{ siteName }}&nbsp;{{ new Date().getFullYear() }}</span>
             <span
                 aria-hidden="true"
                 :class="$style.separator"

@@ -42,8 +42,7 @@ function getRouteTemplates(route: { path: string, alias?: readonly string[] }): 
 
 export function getDocumentTypeByUrl(path: string) {
     const route = prismicDocumentRoutes.find(prismicRoute =>
-        getRouteTemplates(prismicRoute).some(template => matchesTemplate(path, template)),
-    )
+        getRouteTemplates(prismicRoute).some(template => matchesTemplate(path, template)))
 
     return route?.type
 }

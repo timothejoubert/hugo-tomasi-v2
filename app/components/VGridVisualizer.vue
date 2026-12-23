@@ -1,4 +1,4 @@
-<script  lang="ts" setup>
+<script lang="ts" setup>
 import ScssGrid from '~/assets/scss/export/_grid.module.scss'
 
 const maxColumnLength = Math.max(...Object.values(ScssGrid).map(v => Number(v)))

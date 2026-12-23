@@ -63,9 +63,9 @@ function toAssetTag(uid) {
 function toRichText(text) {
     return text
         .split(/\n{2,}/)
-        .map((paragraph) => paragraph.trim())
+        .map(paragraph => paragraph.trim())
         .filter(Boolean)
-        .map((paragraph) => ({ type: 'paragraph', text: paragraph, spans: [] }))
+        .map(paragraph => ({ type: 'paragraph', text: paragraph, spans: [] }))
 }
 
 /** Minimal parser for the project.md shape written for this migration (frontmatter + ## Excerpt / ## Content). */
@@ -139,17 +139,17 @@ async function findExistingAssetId(uid, filename, size) {
     }
 
     const { items } = await response.json()
-    return items?.find((asset) => asset.size === size && asset.tags?.some((tag) => tag.name === toAssetTag(uid)))?.id ?? null
+    return items?.find(asset => asset.size === size && asset.tags?.some(tag => tag.name === toAssetTag(uid)))?.id ?? null
 }
 
 console.log(`Fetching existing project_page documents from "${REPOSITORY}"...`)
 const existingDocs = await readClient.getAllByType('project_page')
-const existingUids = new Set(existingDocs.map((doc) => doc.uid))
+const existingUids = new Set(existingDocs.map(doc => doc.uid))
 
 const projectDirs = readdirSync(PROJECTS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .filter((name) => existsSync(join(PROJECTS_DIR, name, 'project.md')))
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+    .filter(name => existsSync(join(PROJECTS_DIR, name, 'project.md')))
 
 const migration = createMigration()
 let toCreate = 0

@@ -32,6 +32,7 @@ body {
     white-space: nowrap;
 }
 
+// stylelint-disable-next-line selector-id-pattern -- id set by Nuxt
 #__nuxt {
     // To set footer at the bottom of the page when content is not enough to fill the viewport
     display: flex;

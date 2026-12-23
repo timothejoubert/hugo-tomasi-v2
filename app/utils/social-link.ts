@@ -10,7 +10,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 }
 
 function getSocialName(url: string) {
-    const match = url.match(/(?:https?:\/\/)?(?:www\.)?([^\/]+)/i)
+    const match = url.match(/(?:https?:\/\/)?(?:www\.)?([^/]+)/i)
     if (match && match[1]) {
         const domain = match[1].toLowerCase()
         if (domain.includes('facebook')) return 'facebook'
@@ -31,7 +31,7 @@ function getSocial(url: string) {
     return {
         name,
         url,
-        icon: name ? SOCIAL_ICONS[name] : 'material-symbols:link'
+        icon: name ? SOCIAL_ICONS[name] : 'material-symbols:link',
     }
 }
 

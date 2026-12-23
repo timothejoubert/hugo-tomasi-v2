@@ -1,4 +1,4 @@
-<script  lang="ts" setup="">
+<script lang="ts" setup="">
 import type { DateField } from '@prismicio/client'
 import { parseDate } from '~/utils/prismic/prismic-date'
 

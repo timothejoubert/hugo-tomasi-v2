@@ -4,12 +4,9 @@ import { prismicDocumentType } from '~~/shared/prismic-schema'
 const { document } = await useFetchPage(prismicDocumentType.ABOUT)
 usePrismicMeta(document, { schemaOrgType: 'AboutPage' })
 
-
 const { data: settings } = await usePrismicSettingsDocument()
 const socials = computed(() => settings.value?.data?.publisher_socials)
 const email = computed(() => settings.value?.data?.publisher_email || '')
-
-
 </script>
 
 <template>
@@ -22,7 +19,6 @@ const email = computed(() => settings.value?.data?.publisher_email || '')
             :class="$style.header"
         >
             <div :class="$style['media-wrapper']">
-
                 <VSpriteFaceHover />
             </div>
             <div :class="$style.body">
@@ -59,6 +55,7 @@ const email = computed(() => settings.value?.data?.publisher_email || '')
         </header>
     </VPageWrapper>
 </template>
+
 <style lang="scss" module>
 .header {
     align-items: center;
