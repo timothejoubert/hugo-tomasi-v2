@@ -1,4 +1,7 @@
-import type { PrismicDocumentType } from '~/types/api'
+import type { AllDocumentTypes } from '../prismicio-types'
+
+// Same as `PrismicDocumentType` in app/types/api.ts, not importable here: nuxt.config.ts loads this file, where aliases aren't resolved
+type PrismicDocumentType = AllDocumentTypes['type']
 
 /**
  * Single source of truth for every Prismic document type used in the app: its identity (friendly
@@ -94,9 +97,9 @@ export function getPrismicOrderingField(type: PrismicDocumentType, field: string
     return `my.${type}.${field}`
 }
 
-export function isPrismicDocumentRoute(route: object) {
+export function isPrismicDocumentRoute(route: object): route is PrismicDocumentRoute {
     const type = 'type' in route && typeof route.type === 'string' && route.type
-    const hasPath = 'path' in route && typeof route.path === 'string' && route.path
+    const hasPath = 'path' in route && typeof route.path === 'string' && !!route.path
 
     return hasPath && prismicDocumentRoutes.some(r => r.type === type)
 }

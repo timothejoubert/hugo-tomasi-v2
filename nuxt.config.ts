@@ -81,6 +81,14 @@ export default defineNuxtConfig({
     routeRules: {
         // Redirect prismicDocumentRoutes' `alias` paths (e.g. /projets, /projects) to their canonical route.
         ...getPrismicAliasRedirects(),
+        // No X-Frame-Options: Prismic's Page Builder embeds /slice-simulator in an iframe
+        '/**': {
+            headers: {
+                'X-Content-Type-Options': 'nosniff',
+                'Referrer-Policy': 'strict-origin-when-cross-origin',
+                'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+            },
+        },
         // Prismic preview resolution and the Slice Simulator both need a live server on every
         // request (draft content, postMessage payloads from the Page Builder) — excluded from
         // prerendering so they're served by the Netlify Function instead of a build-time HTML file.
@@ -104,9 +112,14 @@ export default defineNuxtConfig({
             // keep prerendering every static page reachable from '/'.
             crawlLinks: true,
             // '/' seeds the crawler (it normally defaults to this, but setting `routes` explicitly
-            // overrides that default). Aliases and llms.txt aren't linked from anywhere in the app,
-            // so the crawler won't find them on its own either.
-            routes: ['/', ...Object.keys(getPrismicAliasRedirects()), '/llms.txt'],
+            // overrides that default). llms.txt isn't linked from anywhere in the app.
+            routes: ['/', '/llms.txt'],
+            // Redirect routes (aliases) must NOT be prerendered: their meta-refresh stub `.html`
+            // would shadow the real redirect rule Netlify reads from `_redirects`.
+            ignore: [(path: string) => path in getPrismicAliasRedirects()],
+            // Flat `page.html` files instead of `page/index.html`: Netlify 301-redirects a bare `/page`
+            // to `/page/` when a directory exists, which conflicts with canonical URLs (no trailing slash).
+            autoSubfolderIndex: false,
         },
     },
     vite: {
@@ -158,10 +171,12 @@ export default defineNuxtConfig({
     },
 
     hooks: {
+        // The crawler only follows links: a document listed in the sitemap but linked from no page is still
+        // reachable by its URL, so it must be generated too.
         'nitro:config': async (nitroConfig) => {
-            nitroConfig.routeRules = { ...nitroConfig.routeRules }
-            nitroConfig.prerender ||= {}
-            nitroConfig.prerender.routes ||= []
+            const urls = await getPrismicSitemapUrls(repositoryName)
+            nitroConfig.prerender ??= {}
+            nitroConfig.prerender.routes = [...(nitroConfig.prerender.routes ?? []), ...urls.map(url => url.loc)]
         },
     },
 
