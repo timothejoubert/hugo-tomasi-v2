@@ -223,7 +223,7 @@ defineExpose<PlayableRef>({
                 muted
                 loop
                 playsinline
-                aria-hidden="true"
+                inert
                 @play="onBackgroundPlay"
                 @playing="hasStarted = true"
                 @pause="isPaused = true"
@@ -237,7 +237,7 @@ defineExpose<PlayableRef>({
                 muted
                 loop
                 playsinline
-                aria-hidden="true"
+                inert
                 @play="onBackgroundPlay"
                 @playing="hasStarted = true"
                 @pause="isPaused = true"
@@ -245,6 +245,7 @@ defineExpose<PlayableRef>({
             <VButton
                 type="button"
                 design="filled"
+                size="md"
                 :icon-name="isPaused ? 'material-symbols:play-arrow' : 'material-symbols:pause'"
                 :class="$style.toggle"
                 :aria-label="$t(isPaused ? 'media.play_background' : 'media.pause_background')"
