@@ -3,6 +3,7 @@ import svgLoader from 'vite-svg-loader'
 import { PREVIEW_PATH } from './app/constants/prismic-preview'
 import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from './i18n/i18n'
 import { version } from './package.json'
+import { getLegacyRedirects } from './shared/legacy-redirects'
 import { getPrismicAliasRedirects, prismicDocumentRoutes } from './shared/prismic-schema'
 import { getPrismicSitemapUrls } from './shared/prismic-sitemap-urls'
 import { getImageSizes, IMAGE_SCREENS } from './app/utils/media/image'
@@ -12,6 +13,8 @@ import { VIDEOJS_ELEMENTS } from './app/constants/videojs'
 const isProd = process.env.NUXT_PUBLIC_SITE_ENV === 'production'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const redirects = { ...getPrismicAliasRedirects(), ...getLegacyRedirects() }
+
 export default defineNuxtConfig({
     modules: [
         '@nuxt/eslint',
@@ -97,7 +100,7 @@ export default defineNuxtConfig({
 
     routeRules: {
         // Redirect prismicDocumentRoutes' `alias` paths (e.g. /projets, /projects) to their canonical route.
-        ...getPrismicAliasRedirects(),
+        ...redirects,
         // No X-Frame-Options: Prismic's Page Builder embeds /slice-simulator in an iframe
         '/**': {
             headers: {
@@ -131,9 +134,9 @@ export default defineNuxtConfig({
             // '/' seeds the crawler (it normally defaults to this, but setting `routes` explicitly
             // overrides that default). llms.txt isn't linked from anywhere in the app.
             routes: ['/', '/llms.txt'],
-            // Redirect routes (aliases) must NOT be prerendered: their meta-refresh stub `.html`
+            // Redirect routes (aliases, old site) must NOT be prerendered: their meta-refresh stub `.html`
             // would shadow the real redirect rule Netlify reads from `_redirects`.
-            ignore: [(path: string) => path in getPrismicAliasRedirects()],
+            ignore: [(path: string) => path in redirects],
             // Flat `page.html` files instead of `page/index.html`: Netlify 301-redirects a bare `/page`
             // to `/page/` when a directory exists, which conflicts with canonical URLs (no trailing slash).
             autoSubfolderIndex: false,

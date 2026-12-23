@@ -14,12 +14,12 @@
 ### Avant la bascule de hugotomasi.com
 - Hugo doit fournir l'image de partage : `public/share.jpg` (1200 × 630) est provisoire, une capture de l'accueil avec l'affiche du showreel.
 - Remplacer les favicons, `apple-touch-icon.png` et `site.webmanifest`, encore des placeholders unis (`#151515`).
-- Appliquer les redirections de l'ancien site (`old-site-hugotomasi/redirect-plan.md`, local).
 
 ### Alignement sur les conventions de `../home/docs/`
 - Composants jamais utilisés, à brancher ou supprimer : `VHeaderBottom`, `VHighlightedText`, `VProjectNeighbors`, `VSortLink`, `VStarRate`, `VTime`, `VWindow`.
 
 ### Done
+- Redirections 301 de l'ancien site WordPress (`shared/legacy-redirects.ts`) : 20 projets, catégories et tags.
 - Port du starter (2026-12-23) : outillage (typecheck, Vitest, règles d'espaces dans les linters), requêtes et preview Prismic, erreurs et meta dans `VPageWrapper`, alias en 301, prérendu de toutes les pages du sitemap, focus après navigation, transition entre pages, composants médias, moteur de boucle du `VMarquee`. Les entrées plus bas qui citent `VImg`, `VPrismicImg`, `VPictureSource` ou `VVideoPlayer` décrivent des composants supprimés depuis.
 - perf: `VHeaderHome` — l'embed vidéo (iframe YouTube) était monté immédiatement au render initial, en concurrence avec le reste du chargement critique de la home. Le montage de `VPrismicMedia` est désormais différé à l'idle du navigateur (`requestIdleCallback`, fallback `setTimeout` 200ms), avec le thumbnail oEmbed de la vidéo (`embed_video.thumbnail_url`) affiché immédiatement en poster statique (`fetchpriority="high"`) pour que le hero reste visuellement complet pendant l'attente. Vérifié via le HTML SSR (`curl`) : plus aucun `<iframe>` dans le payload initial, seul le poster y figure ; l'iframe n'apparaît qu'après hydratation côté client.
 - feat: amélioration des structured data (schema.org) des projets — `usePrismicProjectSchemaOrg` ajoute désormais `keywords` (tags Prismic du document), `creator` (référence vers l'identité `Person` globale du plugin, via son `@id` complet — `CreativeWork` n'a pas de resolver dédié dans `nuxt-schema-org` donc une référence courte `{'@id': '#identity'}` ne s'y résout pas) et un nœud `VideoObject` quand `project_page.embed` contient une vidéo (name/thumbnailUrl/embedUrl/uploadDate, ce dernier approximé via `creation_date` faute de champ dédié). Le `WebSite` global (`app/plugins/prismic-schema-org.ts`) n'avait par ailleurs pas de `name` du tout (pas de fallback natif côté `nuxt-schema-org`, contrairement à `url`) — ajouté depuis `runtimeConfig.public.site.name`.
