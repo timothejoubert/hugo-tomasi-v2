@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SKIP_LINKS } from '~/constants/skip-links'
+
 const { data: setting } = await usePrismicSettingsDocument()
 
 const runtimeConfig = useRuntimeConfig()
@@ -9,6 +11,7 @@ const credits = computed(() => setting.value?.data?.credits)
 
 <template>
     <footer
+        :id="SKIP_LINKS.footer.elementId"
         :class="$style.root"
         class="text-body-xs"
     >
