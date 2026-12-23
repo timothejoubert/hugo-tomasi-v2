@@ -7,14 +7,6 @@ const props = defineProps(getSliceComponentProps<Content.MediaSliceSlice, { medi
 
 const { open: openMediaViewer } = useMediaViewer()
 
-function isBackgroundVideo(item: (typeof medias)[number]) {
-    return isFilled.linkToMedia(item.media) && item.media.kind !== 'image'
-}
-
-function isVideo(item: (typeof medias)[number]) {
-    return isFilled.embed(item.embed_video) || isBackgroundVideo(item)
-}
-
 const title = props.slice.primary?.title
 const content = props.slice.primary?.content
 const layout = props.slice.primary?.layout
@@ -82,10 +74,9 @@ function showMediaViewer(field: ReturnType<typeof resolveMediaField>) {
                 :class="$style.media"
                 :field="resolveMediaField(item)"
                 :sizes="mediaSizes"
-                :video-props="{ background: isBackgroundVideo(item) }"
             />
             <VButton
-                v-if="resolveMediaField(item) && !isVideo(item)"
+                v-if="resolveMediaField(item) && !isFilled.embed(item.embed_video)"
                 design="filled"
                 icon-name="material-symbols:fullscreen"
                 :class="$style.cta"

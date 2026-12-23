@@ -2,40 +2,41 @@
   "format": "page",
   "id": "about_page",
   "json": {
-    "Main": {
+    "En-tête": {
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Titre",
+          "placeholder": "Titre de la page, lu par Google et les lecteurs d'écran"
         },
         "type": "Text"
       },
       "excerpt": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Excerpt",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Présentation",
+          "multi": "paragraph,strong,em,hyperlink",
+          "placeholder": "Parcours, types de projets, façon de travailler"
         },
         "type": "StructuredText"
       },
       "content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "content",
+          "label": "Accroche",
           "multi": "paragraph,strong,em,hyperlink",
-          "placeholder": ""
+          "placeholder": "Phrase affichée en grand"
         },
         "type": "StructuredText"
       },
       "main_media": {
         "config": {
-          "constraint": {},
-          "label": "Main media",
-          "thumbnails": []
+          "label": "Image de repli pour les partages",
+          "placeholder": "Utilisée si l'onglet SEO n'a pas d'image"
         },
         "type": "Image"
-      },
+      }
+    },
+    "Sections": {
       "slices": {
         "config": {
           "choices": {
@@ -60,35 +61,31 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "SEO": {
+      "meta_title": {
+        "config": {
+          "label": "Titre Google",
+          "placeholder": "Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)"
+        },
+        "type": "Text"
+      },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
       "meta_image": {
         "config": {
-          "constraint": {
-            "height": 1260,
-            "width": 2400
-          },
-          "label": "Meta Image",
-          "thumbnails": []
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image principale, sinon celle du site"
         },
         "type": "Image"
-      },
-      "meta_title": {
-        "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
-        },
-        "type": "Text"
       }
     }
   },
-  "label": "About page",
+  "label": "À propos",
   "repeatable": false,
   "status": true
 }

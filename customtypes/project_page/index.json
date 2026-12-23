@@ -2,17 +2,18 @@
   "format": "page",
   "id": "project_page",
   "json": {
-    "Main": {
+    "Contenu": {
       "uid": {
         "config": {
-          "label": "UID"
+          "label": "Adresse de la page",
+          "placeholder": "Ne plus la changer une fois en ligne : les liens existants casseraient"
         },
         "type": "UID"
       },
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Titre",
+          "placeholder": "Nom du projet"
         },
         "type": "Text"
       },
@@ -22,50 +23,29 @@
             "height": 1080,
             "width": 1920
           },
-          "label": "Thumbnail",
+          "label": "Image principale",
+          "placeholder": "Vignette du projet et image avant la vidéo, format 16:9",
           "thumbnails": []
         },
         "type": "Image"
       },
-      "embed": {
-        "config": {
-          "label": "Embed",
-          "placeholder": "Vidéo principale (youtube, vimeo)"
-        },
-        "type": "Embed"
-      },
       "excerpt": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Excerpt",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Résumé",
+          "multi": "paragraph,heading2,heading3,heading4,heading5,heading6,em,strong,hyperlink",
+          "placeholder": "Texte qui contextualise le projet."
         },
         "type": "StructuredText"
       },
       "content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Content",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Description",
+          "multi": "paragraph,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink",
+          "placeholder": "Texte complémentaire sur le projet"
         },
         "type": "StructuredText"
-      },
-      "creation_date": {
-        "config": {
-          "label": "Creation date",
-          "placeholder": ""
-        },
-        "type": "Date"
-      },
-      "external_link": {
-        "config": {
-          "label": "External link",
-          "placeholder": "",
-          "select": null
-        },
-        "type": "Link"
       },
       "slices": {
         "config": {
@@ -85,35 +65,92 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "Vidéo": {
+      "embed": {
+        "config": {
+          "label": "Vidéo principale",
+          "placeholder": "Lien YouTube ou Vimeo"
+        },
+        "type": "Embed"
+      },
+      "video_upload_date": {
+        "config": {
+          "label": "Mise en ligne de la vidéo",
+          "placeholder": "Date affichée sur YouTube ou Vimeo, demandée par Google"
+        },
+        "type": "Date"
+      }
+    },
+    "Fiche technique": {
+      "creation_date": {
+        "config": {
+          "label": "Date de réalisation",
+          "placeholder": "Classe les projets, du plus récent au plus ancien"
+        },
+        "type": "Date"
+      },
+      "client": {
+        "config": {
+          "label": "Client",
+          "placeholder": "Ex. Salomon"
+        },
+        "type": "Text"
+      },
+      "agency_name": {
+        "config": {
+          "label": "Agence",
+          "placeholder": "Vide si le projet est en direct"
+        },
+        "type": "Text"
+      },
+      "agency_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Site de l'agence",
+          "select": "web"
+        },
+        "type": "Link"
+      },
+      "location": {
+        "config": {
+          "label": "Lieu",
+          "placeholder": "Où le projet a été montré. Ex. Stockholm"
+        },
+        "type": "Text"
+      },
+      "role": {
+        "config": {
+          "label": "Rôle de Hugo",
+          "placeholder": "Ex. Réalisation, animation 3D, montage"
+        },
+        "type": "Text"
+      }
+    },
+    "SEO": {
+      "meta_title": {
+        "config": {
+          "label": "Titre Google",
+          "placeholder": "Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)"
+        },
+        "type": "Text"
+      },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
       "meta_image": {
         "config": {
-          "constraint": {
-            "height": 1260,
-            "width": 2400
-          },
-          "label": "Meta Image",
-          "thumbnails": []
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image principale, sinon celle du site"
         },
         "type": "Image"
-      },
-      "meta_title": {
-        "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
-        },
-        "type": "Text"
       }
     }
   },
-  "label": "Project page",
+  "label": "Projet",
   "repeatable": true,
   "status": true
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getFilledLinkToWeb } from '~/utils/prismic/filled'
 import { SKIP_LINKS } from '~/constants/skip-links'
 
 const { data: setting } = await usePrismicSettingsDocument()
@@ -6,7 +7,7 @@ const { data: setting } = await usePrismicSettingsDocument()
 const runtimeConfig = useRuntimeConfig()
 const siteName = computed(() => runtimeConfig.public.site.name)
 
-const credits = computed(() => setting.value?.data?.credits)
+const creatorLink = computed(() => getFilledLinkToWeb(setting.value?.data?.creator_link))
 </script>
 
 <template>
@@ -27,11 +28,18 @@ const credits = computed(() => setting.value?.data?.credits)
                 aria-hidden="true"
                 :class="$style.separator"
             />
-            <VText
-                v-if="credits"
-                :content="credits"
-                inline
-            />
+            <p v-if="setting?.data?.creator_name">
+                {{ $t('footer.credit') }}
+                <VPrismicLink
+                    v-if="creatorLink"
+                    :to="creatorLink"
+                >
+                    {{ setting.data.creator_name }}
+                </VPrismicLink>
+                <template v-else>
+                    {{ setting.data.creator_name }}
+                </template>
+            </p>
         </div>
         <VSocials
             v-if="setting?.data?.publisher_socials?.length"

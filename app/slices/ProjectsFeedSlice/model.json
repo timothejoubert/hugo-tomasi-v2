@@ -14,15 +14,15 @@
       "primary": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Titre",
+            "placeholder": "Ex. Mes derniers projets"
           },
           "type": "Text"
         },
         "count": {
           "config": {
-            "label": "Count",
-            "placeholder": ""
+            "label": "Nombre de projets",
+            "placeholder": "Les plus récents d'abord"
           },
           "type": "Number"
         }

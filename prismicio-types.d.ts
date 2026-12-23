@@ -49,98 +49,96 @@ type ContentRelationshipFieldWithData<
 type AboutPageDocumentDataSlicesSlice = SkillsSliceSlice | MarqueeSliceSlice | ProjectsFeedSliceSlice | IntroductionSliceSlice | PromoteSliceSlice
 
 /**
- * Content for About page documents
+ * Content for À propos documents
  */
 interface AboutPageDocumentData {
 	/**
-	 * Title field in *About page*
+	 * Titre field in *À propos*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Titre de la page, lu par Google et les lecteurs d'écran
 	 * - **API ID Path**: about_page.title
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Excerpt field in *About page*
+	 * Présentation field in *À propos*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Parcours, types de projets, façon de travailler
 	 * - **API ID Path**: about_page.excerpt
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	excerpt: prismic.RichTextField;
 	
 	/**
-	 * content field in *About page*
+	 * Accroche field in *À propos*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Phrase affichée en grand
 	 * - **API ID Path**: about_page.content
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	content: prismic.RichTextField;
 	
 	/**
-	 * Main media field in *About page*
+	 * Image de repli pour les partages field in *À propos*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Utilisée si l'onglet SEO n'a pas d'image
 	 * - **API ID Path**: about_page.main_media
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	main_media: prismic.ImageField<never>;
-	
-	/**
-	 * Slice Zone field in *About page*
+	main_media: prismic.ImageField<never>;/**
+	 * Slice Zone field in *À propos*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: about_page.slices[]
-	 * - **Tab**: Main
+	 * - **Tab**: Sections
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
 	slices: prismic.SliceZone<AboutPageDocumentDataSlicesSlice>;/**
-	 * Meta Description field in *About page*
+	 * Titre Google field in *À propos*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
+	 * - **Placeholder**: Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)
+	 * - **API ID Path**: about_page.meta_title
+	 * - **Tab**: SEO
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description Google field in *À propos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Résumé affiché dans Google et les partages, 150 caractères max
 	 * - **API ID Path**: about_page.meta_description
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *About page*
+	 * Image de partage field in *À propos*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: 1200 × 630 px. Vide : l'image principale, sinon celle du site
 	 * - **API ID Path**: about_page.meta_image
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	meta_image: prismic.ImageField<never>;
-	
-	/**
-	 * Meta Title field in *About page*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: about_page.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
 }
 
 /**
- * About page document from Prismic
+ * À propos document from Prismic
  *
  * - **API ID**: `about_page`
  * - **Repeatable**: `false`
@@ -153,131 +151,129 @@ export type AboutPageDocument<Lang extends string = string> = prismic.PrismicDoc
 type HomePageDocumentDataSlicesSlice = SkillsSliceSlice | ProjectsFeedSliceSlice | MarqueeSliceSlice | IntroductionSliceSlice | ProjectPushSliceSlice
 
 /**
- * Content for Home page documents
+ * Content for Accueil documents
  */
 interface HomePageDocumentData {
 	/**
-	 * Title field in *Home page*
+	 * Nom affiché field in *Accueil*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Titre principal de la page, lu par Google
 	 * - **API ID Path**: home_page.title
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * SubTitle field in *Home page*
+	 * Accroche field in *Accueil*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Métier et spécialités en une phrase
 	 * - **API ID Path**: home_page.subtitle
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	subtitle: prismic.KeyTextField;
 	
 	/**
-	 * Media field in *Home page*
+	 * Image du showreel field in *Accueil*
 	 *
-	 * - **Field Type**: Link to Media
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: home_page.media
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 * - **Field Type**: Image
+	 * - **Placeholder**: Affichée avant le lancement de la vidéo, ou à sa place s'il n'y en a pas
+	 * - **API ID Path**: home_page.image
+	 * - **Tab**: En-tête
+	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	media: prismic.LinkToMediaField<prismic.FieldState, never>;
+	image: prismic.ImageField<never>;
 	
 	/**
-	 * Embed video field in *Home page*
+	 * Showreel field in *Accueil*
 	 *
 	 * - **Field Type**: Embed
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Lien YouTube ou Vimeo
 	 * - **API ID Path**: home_page.embed_video
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/embed
 	 */
 	embed_video: prismic.EmbedField
 	
 	/**
-	 * Sub section title field in *Home page*
+	 * Disponibilité field in *Accueil*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Disponible en freelance
 	 * - **API ID Path**: home_page.sub_section_title
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	sub_section_title: prismic.KeyTextField;
 	
 	/**
-	 * Sub section content field in *Home page*
+	 * Présentation courte field in *Accueil*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Une ou deux phrases, avec un lien vers la page À propos
 	 * - **API ID Path**: home_page.sub_section_content
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	sub_section_content: prismic.RichTextField;
 	
 	/**
-	 * Sub section aside field in *Home page*
+	 * Texte secondaire field in *Accueil*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. les lieux où les projets ont été montrés
 	 * - **API ID Path**: home_page.sub_section_aside
-	 * - **Tab**: Main
+	 * - **Tab**: En-tête
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	sub_section_aside: prismic.RichTextField;
-	
-	/**
-	 * Slice Zone field in *Home page*
+	sub_section_aside: prismic.RichTextField;/**
+	 * Slice Zone field in *Accueil*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: home_page.slices[]
-	 * - **Tab**: Main
+	 * - **Tab**: Sections
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
 	slices: prismic.SliceZone<HomePageDocumentDataSlicesSlice>;/**
-	 * Meta Title field in *Home page*
+	 * Titre Google field in *Accueil*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **Placeholder**: Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)
 	 * - **API ID Path**: home_page.meta_title
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_title: prismic.KeyTextField;
 	
 	/**
-	 * Meta Description field in *Home page*
+	 * Description Google field in *Accueil*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
+	 * - **Placeholder**: Résumé affiché dans Google et les partages, 150 caractères max
 	 * - **API ID Path**: home_page.meta_description
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Home page*
+	 * Image de partage field in *Accueil*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: 1200 × 630 px. Vide : l'image principale, sinon celle du site
 	 * - **API ID Path**: home_page.meta_image
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	meta_image: prismic.ImageField<never>;
 }
 
 /**
- * Home page document from Prismic
+ * Accueil document from Prismic
  *
  * - **API ID**: `home_page`
  * - **Repeatable**: `false`
@@ -288,21 +284,21 @@ interface HomePageDocumentData {
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
 
 /**
- * Item in *Menu → Links*
+ * Item in *Menu → Liens*
  */
 export interface MenuDocumentDataLinksItem {
 	/**
-	 * Label field in *Menu → Links*
+	 * Libellé field in *Menu → Liens*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Texte affiché dans le menu
 	 * - **API ID Path**: menu.links[].label
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	label: prismic.KeyTextField;
 	
 	/**
-	 * Link field in *Menu → Links*
+	 * Page field in *Menu → Liens*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
@@ -317,12 +313,12 @@ export interface MenuDocumentDataLinksItem {
  */
 interface MenuDocumentData {
 	/**
-	 * Links field in *Menu*
+	 * Liens field in *Menu*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: menu.links[]
-	 * - **Tab**: Main
+	 * - **Tab**: Menu
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	links: prismic.GroupField<Simplify<MenuDocumentDataLinksItem>>;
@@ -342,76 +338,76 @@ export type MenuDocument<Lang extends string = string> = prismic.PrismicDocument
 type ProjectListingPageDocumentDataSlicesSlice = never
 
 /**
- * Content for Project listing page documents
+ * Content for Liste des projets documents
  */
 interface ProjectListingPageDocumentData {
 	/**
-	 * Title field in *Project listing page*
+	 * Titre field in *Liste des projets*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Titre affiché en haut de la page
 	 * - **API ID Path**: project_listing_page.title
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Excerpt field in *Project listing page*
+	 * Description de repli field in *Liste des projets*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Utilisée si l'onglet SEO n'a pas de description
 	 * - **API ID Path**: project_listing_page.excerpt
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	excerpt: prismic.RichTextField;
 	
 	/**
-	 * Slice Zone field in *Project listing page*
+	 * Slice Zone field in *Liste des projets*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: project_listing_page.slices[]
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
 	slices: prismic.SliceZone<ProjectListingPageDocumentDataSlicesSlice>;/**
-	 * Meta Description field in *Project listing page*
+	 * Titre Google field in *Liste des projets*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
+	 * - **Placeholder**: Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)
+	 * - **API ID Path**: project_listing_page.meta_title
+	 * - **Tab**: SEO
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description Google field in *Liste des projets*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Résumé affiché dans Google et les partages, 150 caractères max
 	 * - **API ID Path**: project_listing_page.meta_description
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Project listing page*
+	 * Image de partage field in *Liste des projets*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: 1200 × 630 px. Vide : l'image principale, sinon celle du site
 	 * - **API ID Path**: project_listing_page.meta_image
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	meta_image: prismic.ImageField<never>;
-	
-	/**
-	 * Meta Title field in *Project listing page*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: project_listing_page.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
 }
 
 /**
- * Project listing page document from Prismic
+ * Liste des projets document from Prismic
  *
  * - **API ID**: `project_listing_page`
  * - **Repeatable**: `false`
@@ -424,131 +420,182 @@ export type ProjectListingPageDocument<Lang extends string = string> = prismic.P
 type ProjectPageDocumentDataSlicesSlice = PromoteSliceSlice | MediaSliceSlice | MarqueeSliceSlice
 
 /**
- * Content for Project page documents
+ * Content for Projet documents
  */
 interface ProjectPageDocumentData {
 	/**
-	 * Title field in *Project page*
+	 * Titre field in *Projet*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Nom du projet
 	 * - **API ID Path**: project_page.title
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Thumbnail field in *Project page*
+	 * Image principale field in *Projet*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Vignette du projet et image avant la vidéo, format 16:9
 	 * - **API ID Path**: project_page.main_media
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	main_media: prismic.ImageField<never>;
 	
 	/**
-	 * Embed field in *Project page*
-	 *
-	 * - **Field Type**: Embed
-	 * - **Placeholder**: Vidéo principale (youtube, vimeo)
-	 * - **API ID Path**: project_page.embed
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/embed
-	 */
-	embed: prismic.EmbedField
-	
-	/**
-	 * Excerpt field in *Project page*
+	 * Résumé field in *Projet*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Texte qui contextualise le projet.
 	 * - **API ID Path**: project_page.excerpt
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	excerpt: prismic.RichTextField;
 	
 	/**
-	 * Content field in *Project page*
+	 * Description field in *Projet*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Texte complémentaire sur le projet
 	 * - **API ID Path**: project_page.content
-	 * - **Tab**: Main
+	 * - **Tab**: Contenu
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	content: prismic.RichTextField;
 	
 	/**
-	 * Creation date field in *Project page*
+	 * Slice Zone field in *Projet*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project_page.slices[]
+	 * - **Tab**: Contenu
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<ProjectPageDocumentDataSlicesSlice>;/**
+	 * Vidéo principale field in *Projet*
+	 *
+	 * - **Field Type**: Embed
+	 * - **Placeholder**: Lien YouTube ou Vimeo
+	 * - **API ID Path**: project_page.embed
+	 * - **Tab**: Vidéo
+	 * - **Documentation**: https://prismic.io/docs/fields/embed
+	 */
+	embed: prismic.EmbedField
+	
+	/**
+	 * Mise en ligne de la vidéo field in *Projet*
 	 *
 	 * - **Field Type**: Date
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Date affichée sur YouTube ou Vimeo, demandée par Google
+	 * - **API ID Path**: project_page.video_upload_date
+	 * - **Tab**: Vidéo
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	video_upload_date: prismic.DateField;/**
+	 * Date de réalisation field in *Projet*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: Classe les projets, du plus récent au plus ancien
 	 * - **API ID Path**: project_page.creation_date
-	 * - **Tab**: Main
+	 * - **Tab**: Fiche technique
 	 * - **Documentation**: https://prismic.io/docs/fields/date
 	 */
 	creation_date: prismic.DateField;
 	
 	/**
-	 * External link field in *Project page*
+	 * Client field in *Projet*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ex. Salomon
+	 * - **API ID Path**: project_page.client
+	 * - **Tab**: Fiche technique
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	client: prismic.KeyTextField;
+	
+	/**
+	 * Agence field in *Projet*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Vide si le projet est en direct
+	 * - **API ID Path**: project_page.agency_name
+	 * - **Tab**: Fiche technique
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	agency_name: prismic.KeyTextField;
+	
+	/**
+	 * Site de l'agence field in *Projet*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: project_page.external_link
-	 * - **Tab**: Main
+	 * - **API ID Path**: project_page.agency_link
+	 * - **Tab**: Fiche technique
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
-	external_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	agency_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
-	 * Slice Zone field in *Project page*
-	 *
-	 * - **Field Type**: Slice Zone
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: project_page.slices[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/slices
-	 */
-	slices: prismic.SliceZone<ProjectPageDocumentDataSlicesSlice>;/**
-	 * Meta Description field in *Project page*
+	 * Lieu field in *Projet*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
+	 * - **Placeholder**: Où le projet a été montré. Ex. Stockholm
+	 * - **API ID Path**: project_page.location
+	 * - **Tab**: Fiche technique
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	location: prismic.KeyTextField;
+	
+	/**
+	 * Rôle de Hugo field in *Projet*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ex. Réalisation, animation 3D, montage
+	 * - **API ID Path**: project_page.role
+	 * - **Tab**: Fiche technique
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	role: prismic.KeyTextField;/**
+	 * Titre Google field in *Projet*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)
+	 * - **API ID Path**: project_page.meta_title
+	 * - **Tab**: SEO
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description Google field in *Projet*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Résumé affiché dans Google et les partages, 150 caractères max
 	 * - **API ID Path**: project_page.meta_description
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Project page*
+	 * Image de partage field in *Projet*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: 1200 × 630 px. Vide : l'image principale, sinon celle du site
 	 * - **API ID Path**: project_page.meta_image
-	 * - **Tab**: SEO & Metadata
+	 * - **Tab**: SEO
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	meta_image: prismic.ImageField<never>;
-	
-	/**
-	 * Meta Title field in *Project page*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: project_page.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
 }
 
 /**
- * Project page document from Prismic
+ * Projet document from Prismic
  *
  * - **API ID**: `project_page`
  * - **Repeatable**: `true`
@@ -559,11 +606,26 @@ interface ProjectPageDocumentData {
 export type ProjectPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProjectPageDocumentData>, "project_page", Lang>;
 
 /**
- * Item in *setting → Publisher socials*
+ * Item in *Réglages du site → Compétences*
+ */
+export interface SettingDocumentDataPublisherSkillsItem {
+	/**
+	 * Compétence field in *Réglages du site → Compétences*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ex. Mapping vidéo
+	 * - **API ID Path**: setting.publisher_skills[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Réglages du site → Réseaux*
  */
 export interface SettingDocumentDataPublisherSocialsItem {
 	/**
-	 * Link field in *setting → Publisher socials*
+	 * Lien du profil field in *Réglages du site → Réseaux*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
@@ -574,98 +636,160 @@ export interface SettingDocumentDataPublisherSocialsItem {
 }
 
 /**
- * Content for setting documents
+ * Content for Réglages du site documents
  */
 interface SettingDocumentData {
 	/**
-	 * Website description field in *setting*
+	 * Description du site field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Utilisée par Google, les IA et les pages sans description
 	 * - **API ID Path**: setting.website_description
-	 * - **Tab**: Website
+	 * - **Tab**: Site
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	website_description: prismic.KeyTextField;
 	
 	/**
-	 * Website logo field in *setting*
+	 * Logo field in *Réglages du site*
 	 *
 	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Transmis à Google, pas affiché sur le site
 	 * - **API ID Path**: setting.website_logo
-	 * - **Tab**: Website
+	 * - **Tab**: Site
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	website_logo: prismic.ImageField<never>;
-	
-	/**
-	 * Credits field in *setting*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: setting.credits
-	 * - **Tab**: Website
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	credits: prismic.RichTextField;/**
-	 * Publisher name field in *setting*
+	website_logo: prismic.ImageField<never>;/**
+	 * Nom field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Prénom et nom
 	 * - **API ID Path**: setting.publisher_name
-	 * - **Tab**: Publisher
+	 * - **Tab**: Hugo
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	publisher_name: prismic.KeyTextField;
 	
 	/**
-	 * Publisher description field in *setting*
+	 * Présentation field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Une phrase : métier, spécialités, ville
 	 * - **API ID Path**: setting.publisher_description
-	 * - **Tab**: Publisher
+	 * - **Tab**: Hugo
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	publisher_description: prismic.KeyTextField;
 	
 	/**
-	 * Publisher url field in *setting*
+	 * Métier field in *Réglages du site*
 	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: setting.publisher_url
-	 * - **Tab**: Publisher
-	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ex. Motion designer et réalisateur 3D
+	 * - **API ID Path**: setting.publisher_job_title
+	 * - **Tab**: Hugo
+	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	publisher_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	publisher_job_title: prismic.KeyTextField;
 	
 	/**
-	 * Publisher email field in *setting*
+	 * Portrait field in *Réglages du site*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: Transmis à Google, pas affiché sur le site
+	 * - **API ID Path**: setting.publisher_image
+	 * - **Tab**: Hugo
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	publisher_image: prismic.ImageField<never>;
+	
+	/**
+	 * Ville field in *Réglages du site*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: setting.publisher_city
+	 * - **Tab**: Hugo
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	publisher_city: prismic.KeyTextField;
+	
+	/**
+	 * Pays field in *Réglages du site*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Code à deux lettres. Ex. FR
+	 * - **API ID Path**: setting.publisher_country
+	 * - **Tab**: Hugo
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	publisher_country: prismic.KeyTextField;
+	
+	/**
+	 * Compétences field in *Réglages du site*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: setting.publisher_skills[]
+	 * - **Tab**: Hugo
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	publisher_skills: prismic.GroupField<Simplify<SettingDocumentDataPublisherSkillsItem>>;/**
+	 * Email field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: setting.publisher_email
-	 * - **Tab**: Publisher
+	 * - **Tab**: Contact et réseaux
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	publisher_email: prismic.KeyTextField;
 	
 	/**
-	 * Publisher socials field in *setting*
+	 * Réseaux field in *Réglages du site*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: setting.publisher_socials[]
-	 * - **Tab**: Publisher
+	 * - **Tab**: Contact et réseaux
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	publisher_socials: prismic.GroupField<Simplify<SettingDocumentDataPublisherSocialsItem>>;
+	publisher_socials: prismic.GroupField<Simplify<SettingDocumentDataPublisherSocialsItem>>;/**
+	 * Nom field in *Réglages du site*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Personne qui a conçu le site
+	 * - **API ID Path**: setting.creator_name
+	 * - **Tab**: Crédit du site
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	creator_name: prismic.KeyTextField;
+	
+	/**
+	 * Métier field in *Réglages du site*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: setting.creator_job_title
+	 * - **Tab**: Crédit du site
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	creator_job_title: prismic.KeyTextField;
+	
+	/**
+	 * Site field in *Réglages du site*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: setting.creator_link
+	 * - **Tab**: Crédit du site
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	creator_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
- * setting document from Prismic
+ * Réglages du site document from Prismic
  *
  * - **API ID**: `setting`
  * - **Repeatable**: `false`
@@ -682,20 +806,10 @@ export type AllDocumentTypes = AboutPageDocument | HomePageDocument | MenuDocume
  */
 export interface IntroductionSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *IntroductionSlice → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: introduction_slice.default.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	title: prismic.KeyTextField;
-	
-	/**
-	 * content field in *IntroductionSlice → Default → Primary*
+	 * Texte field in *IntroductionSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Chaque [] est remplacé par une image de la liste
 	 * - **API ID Path**: introduction_slice.default.primary.content
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
@@ -707,7 +821,7 @@ export interface IntroductionSliceSliceDefaultPrimary {
  */
 export interface IntroductionSliceSliceDefaultItem {
 	/**
-	 * Medias field in *IntroductionSlice → Items*
+	 * Ancien champ, à ne plus remplir field in *IntroductionSlice → Items*
 	 *
 	 * - **Field Type**: Link to Media
 	 * - **Placeholder**: *None*
@@ -715,6 +829,16 @@ export interface IntroductionSliceSliceDefaultItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
 	 */
 	medias: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Image field in *IntroductionSlice → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: Remplace un [] du texte, dans l'ordre
+	 * - **API ID Path**: introduction_slice.items[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
 }
 
 /**
@@ -745,10 +869,10 @@ export type IntroductionSliceSlice = prismic.SharedSlice<"introduction_slice", I
  */
 export interface MarqueeSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *MarqueeSlice → Default → Primary*
+	 * Titre field in *MarqueeSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Titre de la section
 	 * - **API ID Path**: marquee_slice.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
@@ -760,7 +884,7 @@ export interface MarqueeSliceSliceDefaultPrimary {
  */
 export interface MarqueeSliceSliceDefaultItem {
 	/**
-	 * Media field in *MarqueeSlice → Items*
+	 * Ancien champ, à ne plus remplir field in *MarqueeSlice → Items*
 	 *
 	 * - **Field Type**: Link to Media
 	 * - **Placeholder**: *None*
@@ -768,6 +892,16 @@ export interface MarqueeSliceSliceDefaultItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
 	 */
 	media: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Image field in *MarqueeSlice → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: marquee_slice.items[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
 }
 
 /**
@@ -798,27 +932,27 @@ export type MarqueeSliceSlice = prismic.SharedSlice<"marquee_slice", MarqueeSlic
  */
 export interface MediaSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *MediaSlice → Default → Primary*
+	 * Titre field in *MediaSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Facultatif
 	 * - **API ID Path**: media_slice.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Content field in *MediaSlice → Default → Primary*
+	 * Texte field in *MediaSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Facultatif, affiché avec les images
 	 * - **API ID Path**: media_slice.default.primary.content
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	content: prismic.KeyTextField;
 	
 	/**
-	 * Layout field in *MediaSlice → Default → Primary*
+	 * Mise en page field in *MediaSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Select
 	 * - **Placeholder**: *None*
@@ -829,7 +963,7 @@ export interface MediaSliceSliceDefaultPrimary {
 	layout: prismic.SelectField<"default" | "fullwidth" | "centered", "filled">;
 	
 	/**
-	 * Spacing field in *MediaSlice → Default → Primary*
+	 * Espace autour field in *MediaSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Select
 	 * - **Placeholder**: *None*
@@ -845,35 +979,24 @@ export interface MediaSliceSliceDefaultPrimary {
  */
 export interface MediaSliceSliceDefaultItem {
 	/**
-	 * Media field in *MediaSlice → Items*
+	 * Image field in *MediaSlice → Items*
 	 *
-	 * - **Field Type**: Link to Media
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: media_slice.items[].media
-	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 * - **Field Type**: Image
+	 * - **Placeholder**: Affichée si le champ vidéo est vide
+	 * - **API ID Path**: media_slice.items[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
-	media: prismic.LinkToMediaField<prismic.FieldState, never>;
+	image: prismic.ImageField<never>;
 	
 	/**
-	 * Embed video field in *MediaSlice → Items*
+	 * Vidéo field in *MediaSlice → Items*
 	 *
 	 * - **Field Type**: Embed
-	 * - **Placeholder**: Exemple youtube: Copier le lien dans le button "Partager"
+	 * - **Placeholder**: Lien YouTube ou Vimeo
 	 * - **API ID Path**: media_slice.items[].embed_video
 	 * - **Documentation**: https://prismic.io/docs/fields/embed
 	 */
 	embed_video: prismic.EmbedField
-	
-	/**
-	 * Display meta field in *MediaSlice → Items*
-	 *
-	 * - **Field Type**: Boolean
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: false
-	 * - **API ID Path**: media_slice.items[].display_meta
-	 * - **Documentation**: https://prismic.io/docs/fields/boolean
-	 */
-	display_meta: prismic.BooleanField;
 }
 
 /**
@@ -904,7 +1027,7 @@ export type MediaSliceSlice = prismic.SharedSlice<"media_slice", MediaSliceSlice
  */
 export interface ProjectPushSliceSliceDefaultPrimary {
 	/**
-	 * Project reference field in *ProjectPushSlice → Default → Primary*
+	 * Projet mis en avant field in *ProjectPushSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -942,20 +1065,20 @@ export type ProjectPushSliceSlice = prismic.SharedSlice<"project_push_slice", Pr
  */
 export interface ProjectsFeedSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *ProjectsFeedSlice → Default → Primary*
+	 * Titre field in *ProjectsFeedSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Mes derniers projets
 	 * - **API ID Path**: projects_feed_slice.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Count field in *ProjectsFeedSlice → Default → Primary*
+	 * Nombre de projets field in *ProjectsFeedSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Number
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Les plus récents d'abord
 	 * - **API ID Path**: projects_feed_slice.default.primary.count
 	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
@@ -990,24 +1113,14 @@ export type ProjectsFeedSliceSlice = prismic.SharedSlice<"projects_feed_slice", 
  */
 export interface PromoteSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *PromoteSlice → Default → Primary*
+	 * Titre field in *PromoteSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Projets marquants
 	 * - **API ID Path**: promote_slice.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
-	
-	/**
-	 * content field in *PromoteSlice → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: promote_slice.default.primary.content
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	content: prismic.RichTextField;
 }
 
 /**
@@ -1015,47 +1128,47 @@ export interface PromoteSliceSliceDefaultPrimary {
  */
 export interface PromoteSliceSliceDefaultItem {
 	/**
-	 * Title field in *PromoteSlice → Items*
+	 * Nom field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Nom du projet ou de l'événement
 	 * - **API ID Path**: promote_slice.items[].title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Content field in *PromoteSlice → Items*
+	 * Texte field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Une phrase, affichée au survol
 	 * - **API ID Path**: promote_slice.items[].content
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	content: prismic.KeyTextField;
 	
 	/**
-	 * Place field in *PromoteSlice → Items*
+	 * Lieu field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Stockholm
 	 * - **API ID Path**: promote_slice.items[].place
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	place: prismic.KeyTextField;
 	
 	/**
-	 * Year field in *PromoteSlice → Items*
+	 * Année field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. 2022
 	 * - **API ID Path**: promote_slice.items[].year
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	year: prismic.KeyTextField;
 	
 	/**
-	 * Link field in *PromoteSlice → Items*
+	 * Lien field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
@@ -1065,10 +1178,10 @@ export interface PromoteSliceSliceDefaultItem {
 	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
-	 * Link label field in *PromoteSlice → Items*
+	 * Texte du bouton field in *PromoteSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Vide : « En savoir plus »
 	 * - **API ID Path**: promote_slice.items[].link_label
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
@@ -1103,10 +1216,10 @@ export type PromoteSliceSlice = prismic.SharedSlice<"promote_slice", PromoteSlic
  */
 export interface SkillsSliceSliceDefaultPrimary {
 	/**
-	 * Title field in *SkillsSlice → Default → Primary*
+	 * Titre field in *SkillsSlice → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Mes expertises
 	 * - **API ID Path**: skills_slice.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
@@ -1118,40 +1231,40 @@ export interface SkillsSliceSliceDefaultPrimary {
  */
 export interface SkillsSliceSliceDefaultItem {
 	/**
-	 * Title field in *SkillsSlice → Items*
+	 * Expertise field in *SkillsSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. 3D & publicité
 	 * - **API ID Path**: skills_slice.items[].title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Content field in *SkillsSlice → Items*
+	 * Description field in *SkillsSlice → Items*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Une ou deux phrases
 	 * - **API ID Path**: skills_slice.items[].content
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	content: prismic.RichTextField;
 	
 	/**
-	 * Side title field in *SkillsSlice → Items*
+	 * Titre de l'encart field in *SkillsSlice → Items*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. Ils ont travaillé avec moi
 	 * - **API ID Path**: skills_slice.items[].side_title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	side_title: prismic.KeyTextField;
 	
 	/**
-	 * Side content field in *SkillsSlice → Items*
+	 * Contenu de l'encart field in *SkillsSlice → Items*
 	 *
 	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
+	 * - **Placeholder**: Ex. une liste de clients
 	 * - **API ID Path**: skills_slice.items[].side_content
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
@@ -1213,6 +1326,7 @@ declare module "@prismicio/client" {
 			ProjectPageDocumentDataSlicesSlice,
 			SettingDocument,
 			SettingDocumentData,
+			SettingDocumentDataPublisherSkillsItem,
 			SettingDocumentDataPublisherSocialsItem,
 			AllDocumentTypes,
 			IntroductionSliceSlice,

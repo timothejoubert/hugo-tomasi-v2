@@ -12,7 +12,7 @@
 - A11Y: le contenu affiché par VAnimatedText n'est pas correcte, chaque lettre et calculé individuellement comme s'il y a un espace entre chaque lettre. Mettre un aria-label avec le texte brut sur le parent ?
 
 ### Avant la bascule de hugotomasi.com
-- Dans Netlify : `NUXT_PUBLIC_SITE_ENV=production` et `NUXT_PUBLIC_SITE_URL=https://hugotomasi.com`. Dans Prismic (Setting) : même adresse dans `publisher_url`, reprise par les données structurées.
+- Dans Netlify : `NUXT_PUBLIC_SITE_ENV=production` et `NUXT_PUBLIC_SITE_URL=https://hugotomasi.com`.
 - Hugo doit fournir l'image de partage : `public/share.jpg` (1200 × 630) est provisoire, une capture de l'accueil avec l'affiche du showreel.
 - Remplacer les favicons, `apple-touch-icon.png` et `site.webmanifest`, encore des placeholders unis (`#151515`).
 

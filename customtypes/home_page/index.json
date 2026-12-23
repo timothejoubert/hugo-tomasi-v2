@@ -2,61 +2,62 @@
   "format": "page",
   "id": "home_page",
   "json": {
-    "Main": {
+    "En-tête": {
       "title": {
         "config": {
-          "label": "Title",
-          "placeholder": ""
+          "label": "Nom affiché",
+          "placeholder": "Titre principal de la page, lu par Google"
         },
         "type": "Text"
       },
       "subtitle": {
         "config": {
-          "label": "SubTitle",
-          "placeholder": ""
+          "label": "Accroche",
+          "placeholder": "Métier et spécialités en une phrase"
         },
         "type": "Text"
       },
-      "media": {
+      "image": {
         "config": {
-          "label": "Media",
-          "placeholder": "",
-          "select": "media"
+          "label": "Image du showreel",
+          "placeholder": "Affichée avant le lancement de la vidéo, ou à sa place s'il n'y en a pas"
         },
-        "type": "Link"
+        "type": "Image"
       },
       "embed_video": {
         "config": {
-          "label": "Embed video",
-          "placeholder": ""
+          "label": "Showreel",
+          "placeholder": "Lien YouTube ou Vimeo"
         },
         "type": "Embed"
       },
       "sub_section_title": {
         "config": {
-          "label": "Sub section title",
-          "placeholder": ""
+          "label": "Disponibilité",
+          "placeholder": "Ex. Disponible en freelance"
         },
         "type": "Text"
       },
       "sub_section_content": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Sub section content",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Présentation courte",
+          "multi": "paragraph,strong,em,hyperlink",
+          "placeholder": "Une ou deux phrases, avec un lien vers la page À propos"
         },
         "type": "StructuredText"
       },
       "sub_section_aside": {
         "config": {
           "allowTargetBlank": true,
-          "label": "Sub section aside",
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-          "placeholder": ""
+          "label": "Texte secondaire",
+          "multi": "paragraph,strong,em,hyperlink",
+          "placeholder": "Ex. les lieux où les projets ont été montrés"
         },
         "type": "StructuredText"
-      },
+      }
+    },
+    "Sections": {
       "slices": {
         "config": {
           "choices": {
@@ -81,35 +82,31 @@
         "type": "Slices"
       }
     },
-    "SEO & Metadata": {
+    "SEO": {
       "meta_title": {
         "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
+          "label": "Titre Google",
+          "placeholder": "Titre affiché dans Google et l'onglet, 45 caractères max (« | Hugo Tomasi » est ajouté)"
         },
         "type": "Text"
       },
       "meta_description": {
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "Description Google",
+          "placeholder": "Résumé affiché dans Google et les partages, 150 caractères max"
         },
         "type": "Text"
       },
       "meta_image": {
         "config": {
-          "constraint": {
-            "height": 1260,
-            "width": 2400
-          },
-          "label": "Meta Image",
-          "thumbnails": []
+          "label": "Image de partage",
+          "placeholder": "1200 × 630 px. Vide : l'image principale, sinon celle du site"
         },
         "type": "Image"
       }
     }
   },
-  "label": "Home page",
+  "label": "Accueil",
   "repeatable": false,
   "status": true
 }

@@ -77,6 +77,11 @@ const IMAGE_SOURCES = [
             class="text-body"
             :class="$style.content"
         />
+        <VProjectDetails
+            v-if="project"
+            :data="project"
+            :class="$style.details"
+        />
     </header>
 </template>
 
@@ -157,5 +162,10 @@ const IMAGE_SOURCES = [
     max-width: 56ch;
     grid-column: 1 /-1;
     margin-block: 24px 0;
+}
+
+.details {
+    margin-top: 32px;
+    grid-column: 1 /-1;
 }
 </style>

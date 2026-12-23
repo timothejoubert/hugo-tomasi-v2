@@ -17,7 +17,7 @@
             "customtypes": [
               "project_page"
             ],
-            "label": "Project reference",
+            "label": "Projet mis en avant",
             "select": "document"
           },
           "type": "Link"

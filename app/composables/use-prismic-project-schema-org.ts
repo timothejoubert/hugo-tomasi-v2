@@ -6,6 +6,7 @@ import { joinURL } from 'ufo'
 import { ensureProtocol } from '~/utils/url'
 import { getEmbedIframeUrl } from '~/utils/media/embed'
 import { getVideoUploadDate } from '~/utils/media/upload-date'
+import { getFilledLinkToWeb } from '~/utils/prismic/filled'
 import { getSchemaOrgIdentityId } from '~/utils/schema-org'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
 import type { ProjectPageDocument } from '~~/prismicio-types'
@@ -53,13 +54,17 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
             'dateCreated': isFilled.date(data.creation_date) ? data.creation_date : undefined,
             'url': canonicalUrl,
             'creator': { '@id': identityId },
+            'funder': data.client ? { '@type': 'Organization', 'name': data.client } : undefined,
+            'producer': data.agency_name
+                ? { '@type': 'Organization', 'name': data.agency_name, 'url': getFilledLinkToWeb(data.agency_link)?.url }
+                : undefined,
             'keywords': doc.value.tags.length ? doc.value.tags.join(', ') : undefined,
             'video': hasVideo
                 ? defineVideo({
                     name: embed.title || title,
                     description: description,
                     thumbnailUrl: embed.thumbnail_url || undefined,
-                    uploadDate: getVideoUploadDate(embed.embed_url, embed.upload_date),
+                    uploadDate: getVideoUploadDate(data.video_upload_date, embed.upload_date),
                     embedUrl: getEmbedIframeUrl(embed.embed_url),
                 })
                 : undefined,

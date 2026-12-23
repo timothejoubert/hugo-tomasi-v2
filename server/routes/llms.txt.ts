@@ -5,13 +5,21 @@ import { repositoryName } from '../../prismic.config.json'
 import { getPrismicLlmsProjects } from '../../shared/prismic-llms-projects'
 import { getRoutePath, prismicDocumentType } from '../../shared/prismic-schema'
 
+function toLlmsLink(title: string | null, url: string, description?: string | null) {
+    return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`
+}
+
 export default defineEventHandler(async (event) => {
     const { public: { site } } = useRuntimeConfig(event)
     const siteUrl = ensureProtocol(site.url)
 
-    const [projects, { data: setting }] = await Promise.all([
+    const client = createClient(repositoryName)
+    const [projects, { data: setting }, ...pages] = await Promise.all([
         getPrismicLlmsProjects(repositoryName),
-        createClient(repositoryName).getSingle(prismicDocumentType.SETTING),
+        client.getSingle(prismicDocumentType.SETTING),
+        client.getSingle(prismicDocumentType.HOME),
+        client.getSingle(prismicDocumentType.PROJECT_LISTING),
+        client.getSingle(prismicDocumentType.ABOUT),
     ])
     const socials = setting.publisher_socials.map(({ link }) => asLink(link)).filter(url => !!url)
 
@@ -22,16 +30,11 @@ export default defineEventHandler(async (event) => {
         '',
         '## Pages',
         '',
-        `- [Accueil](${siteUrl}): showreel, expertises et derniers projets.`,
-        `- [Projets](${joinURL(siteUrl, getRoutePath(prismicDocumentType.PROJECT_LISTING))}): tous les projets, à filtrer par métier.`,
-        `- [À propos](${joinURL(siteUrl, getRoutePath(prismicDocumentType.ABOUT))}): présentation, façon de travailler et contact.`,
+        ...pages.map(({ type, data }) => toLlmsLink(data.title, joinURL(siteUrl, getRoutePath(type)), data.meta_description)),
         '',
         '## Projets',
         '',
-        ...projects.map(({ title, path, description }) => {
-            const url = joinURL(siteUrl, path)
-            return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`
-        }),
+        ...projects.map(({ title, path, description }) => toLlmsLink(title, joinURL(siteUrl, path), description)),
         '',
         '## Contact',
         '',

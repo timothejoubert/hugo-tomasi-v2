@@ -12,19 +12,25 @@
       "items": {
         "media": {
           "config": {
-            "label": "Media",
+            "label": "Ancien champ, à ne plus remplir",
             "placeholder": "",
             "select": "media"
           },
           "type": "Link"
+        },
+        "image": {
+          "config": {
+            "label": "Image"
+          },
+          "type": "Image"
         }
       },
       "name": "Default",
       "primary": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Titre",
+            "placeholder": "Titre de la section"
           },
           "type": "Text"
         }

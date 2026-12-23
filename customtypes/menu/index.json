@@ -2,28 +2,28 @@
   "format": "custom",
   "id": "menu",
   "json": {
-    "Main": {
+    "Menu": {
       "links": {
         "config": {
           "fields": {
             "label": {
               "config": {
-                "label": "Label",
-                "placeholder": ""
+                "label": "Libellé",
+                "placeholder": "Texte affiché dans le menu"
               },
               "type": "Text"
             },
             "link": {
               "config": {
                 "allowTargetBlank": true,
-                "label": "Link",
+                "label": "Page",
                 "placeholder": "",
                 "select": null
               },
               "type": "Link"
             }
           },
-          "label": "Links",
+          "label": "Liens",
           "repeat": true
         },
         "type": "Group"

@@ -12,27 +12,27 @@
       "items": {
         "medias": {
           "config": {
-            "label": "Medias",
+            "label": "Ancien champ, à ne plus remplir",
             "placeholder": "",
             "select": "media"
           },
           "type": "Link"
+        },
+        "image": {
+          "config": {
+            "label": "Image",
+            "placeholder": "Remplace un [] du texte, dans l'ordre"
+          },
+          "type": "Image"
         }
       },
       "name": "Default",
       "primary": {
-        "title": {
-          "config": {
-            "label": "Title",
-            "placeholder": ""
-          },
-          "type": "Text"
-        },
         "content": {
           "config": {
             "allowTargetBlank": false,
-            "label": "content",
-            "placeholder": "",
+            "label": "Texte",
+            "placeholder": "Chaque [] est remplacé par une image de la liste",
             "single": "strong,em"
           },
           "type": "StructuredText"

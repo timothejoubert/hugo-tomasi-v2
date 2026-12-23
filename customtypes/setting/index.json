@@ -2,59 +2,86 @@
   "format": "custom",
   "id": "setting",
   "json": {
-    "Website": {
+    "Site": {
       "website_description": {
         "config": {
-          "label": "Website description",
-          "placeholder": ""
+          "label": "Description du site",
+          "placeholder": "Utilisée par Google, les IA et les pages sans description"
         },
         "type": "Text"
       },
       "website_logo": {
         "config": {
           "constraint": {},
-          "label": "Website logo",
+          "label": "Logo",
+          "placeholder": "Transmis à Google, pas affiché sur le site",
           "thumbnails": []
         },
         "type": "Image"
-      },
-      "credits": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Credits",
-          "placeholder": "",
-          "single": "strong,em,hyperlink"
-        },
-        "type": "StructuredText"
       }
     },
-    "Publisher": {
+    "Hugo": {
       "publisher_name": {
         "config": {
-          "label": "Publisher name",
-          "placeholder": ""
+          "label": "Nom",
+          "placeholder": "Prénom et nom"
         },
         "type": "Text"
       },
       "publisher_description": {
         "config": {
-          "label": "Publisher description",
-          "placeholder": ""
+          "label": "Présentation",
+          "placeholder": "Une phrase : métier, spécialités, ville"
         },
         "type": "Text"
       },
-      "publisher_url": {
+      "publisher_job_title": {
         "config": {
-          "label": "Publisher url",
-          "placeholder": "",
-          "select": null
+          "label": "Métier",
+          "placeholder": "Ex. Motion designer et réalisateur 3D"
         },
-        "type": "Link"
+        "type": "Text"
       },
+      "publisher_image": {
+        "config": {
+          "label": "Portrait",
+          "placeholder": "Transmis à Google, pas affiché sur le site"
+        },
+        "type": "Image"
+      },
+      "publisher_city": {
+        "config": {
+          "label": "Ville"
+        },
+        "type": "Text"
+      },
+      "publisher_country": {
+        "config": {
+          "label": "Pays",
+          "placeholder": "Code à deux lettres. Ex. FR"
+        },
+        "type": "Text"
+      },
+      "publisher_skills": {
+        "config": {
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Compétence",
+                "placeholder": "Ex. Mapping vidéo"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Compétences"
+        },
+        "type": "Group"
+      }
+    },
+    "Contact et réseaux": {
       "publisher_email": {
         "config": {
-          "label": "Publisher email",
-          "placeholder": ""
+          "label": "Email"
         },
         "type": "Text"
       },
@@ -65,22 +92,41 @@
               "config": {
                 "allowTargetBlank": true,
                 "allowText": true,
-                "label": "Link",
-                "placeholder": "",
-                "repeat": false,
-                "select": null
+                "label": "Lien du profil"
               },
               "type": "Link"
             }
           },
-          "label": "Publisher socials",
-          "repeat": true
+          "label": "Réseaux"
         },
         "type": "Group"
       }
+    },
+    "Crédit du site": {
+      "creator_name": {
+        "config": {
+          "label": "Nom",
+          "placeholder": "Personne qui a conçu le site"
+        },
+        "type": "Text"
+      },
+      "creator_job_title": {
+        "config": {
+          "label": "Métier"
+        },
+        "type": "Text"
+      },
+      "creator_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Site",
+          "select": "web"
+        },
+        "type": "Link"
+      }
     }
   },
-  "label": "setting",
+  "label": "Réglages du site",
   "repeatable": false,
   "status": true
 }

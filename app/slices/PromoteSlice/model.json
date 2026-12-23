@@ -12,36 +12,36 @@
       "items": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Nom",
+            "placeholder": "Nom du projet ou de l'événement"
           },
           "type": "Text"
         },
         "content": {
           "config": {
-            "label": "Content",
-            "placeholder": ""
+            "label": "Texte",
+            "placeholder": "Une phrase, affichée au survol"
           },
           "type": "Text"
         },
         "place": {
           "config": {
-            "label": "Place",
-            "placeholder": ""
+            "label": "Lieu",
+            "placeholder": "Ex. Stockholm"
           },
           "type": "Text"
         },
         "year": {
           "config": {
-            "label": "Year",
-            "placeholder": ""
+            "label": "Année",
+            "placeholder": "Ex. 2022"
           },
           "type": "Text"
         },
         "link": {
           "config": {
             "allowTargetBlank": true,
-            "label": "Link",
+            "label": "Lien",
             "placeholder": "",
             "select": null
           },
@@ -49,8 +49,8 @@
         },
         "link_label": {
           "config": {
-            "label": "Link label",
-            "placeholder": ""
+            "label": "Texte du bouton",
+            "placeholder": "Vide : « En savoir plus »"
           },
           "type": "Text"
         }
@@ -59,19 +59,10 @@
       "primary": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Titre",
+            "placeholder": "Ex. Projets marquants"
           },
           "type": "Text"
-        },
-        "content": {
-          "config": {
-            "allowTargetBlank": true,
-            "label": "content",
-            "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
-            "placeholder": ""
-          },
-          "type": "StructuredText"
         }
       },
       "version": "initial"

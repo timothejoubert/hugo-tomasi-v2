@@ -1,5 +1,7 @@
 import { isFilled } from '@prismicio/client'
 import { getFilledLinkToWeb } from '~/utils/prismic/filled'
+import { getSchemaOrgIdentityId } from '~/utils/schema-org'
+import { ensureProtocol } from '~/utils/url'
 
 /**
  * Sets up the global schema.org identity graph (Person/Publisher + WebSite) from the `settings`
@@ -15,15 +17,23 @@ export default defineNuxtPlugin(async () => {
     // built-in fallback of its own for WebSite.name (unlike `url`, which it infers from the site
     // config host), so without this the WebSite node would be published with no name at all.
     const { public: { site } } = useRuntimeConfig()
+    const creatorUrl = getFilledLinkToWeb(setting.value?.creator_link)?.url
 
     useSchemaOrg([
         definePerson({
             name: setting.value?.publisher_name || undefined,
             description: setting.value?.publisher_description || undefined,
-            jobTitle: 'Motion designer et réalisateur 3D',
-            address: { '@type': 'PostalAddress', 'addressLocality': 'Lyon', 'addressCountry': 'FR' },
-            knowsAbout: ['Motion design', 'Animation 3D', 'Mapping vidéo', 'VJing', 'Montage vidéo', 'Étalonnage'],
-            url: getFilledLinkToWeb(setting.value?.publisher_url)?.url,
+            jobTitle: setting.value?.publisher_job_title || undefined,
+            image: isFilled.image(setting.value?.publisher_image) ? setting.value.publisher_image.url : undefined,
+            address: setting.value?.publisher_city
+                ? {
+                    '@type': 'PostalAddress',
+                    'addressLocality': setting.value.publisher_city,
+                    'addressCountry': setting.value.publisher_country || undefined,
+                }
+                : undefined,
+            knowsAbout: setting.value?.publisher_skills?.map(({ name }) => name).filter((name): name is string => !!name),
+            url: ensureProtocol(site.url),
             email: setting.value?.publisher_email || undefined,
             sameAs: setting.value?.publisher_socials
                 ?.map(({ link }) => getFilledLinkToWeb(link)?.url)
@@ -34,13 +44,15 @@ export default defineNuxtPlugin(async () => {
             description: setting.value?.website_description || undefined,
             image: isFilled.image(setting.value?.website_logo) ? setting.value.website_logo.url : undefined,
             // Who made the site, not its content. Same `@id` as the Person node of that portfolio
-            creator: {
-                '@type': 'Person',
-                '@id': 'https://timothejoubert.netlify.app/#identity',
-                'name': 'Timothé Joubert',
-                'jobTitle': 'Développeur front-end',
-                'url': 'https://timothejoubert.netlify.app/',
-            },
+            creator: setting.value?.creator_name
+                ? {
+                    '@type': 'Person',
+                    '@id': creatorUrl ? getSchemaOrgIdentityId(creatorUrl) : undefined,
+                    'name': setting.value.creator_name,
+                    'jobTitle': setting.value.creator_job_title || undefined,
+                    'url': creatorUrl,
+                }
+                : undefined,
         }),
     ])
 })

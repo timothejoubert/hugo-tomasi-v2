@@ -19,7 +19,12 @@ const isVisible = ref(false)
 const text = computed(() => asText(props.slice.primary.content.slice(0, 1) as typeof props.slice.primary.content))
 
 const medias = computed(() => {
-    return props.slice.items.map(item => item.medias).filter(media => isFilled.linkToMedia(media))
+    // shortcut: `medias` is the former link to media field, drop it once every image is in `image`
+    return props.slice.items.flatMap(({ image, medias }) => {
+        const former = isFilled.linkToMedia(medias) ? medias : undefined
+        const field = isFilled.image(image) ? image : former
+        return field ? [field] : []
+    })
 })
 
 const content = computed((): Item[] => {

@@ -9,11 +9,11 @@ interface VHeaderHomeProps {
 const props = defineProps<VHeaderHomeProps>()
 // const isCtaHovered = ref(false)
 
-const mediaField = computed(() => isFilled.embed(props.pageData?.embed_video) ? props.pageData.embed_video : props.pageData?.media)
+const mediaField = computed(() => isFilled.embed(props.pageData?.embed_video) ? props.pageData.embed_video : props.pageData?.image)
 
-const hasVideo = computed(() => !!mediaField.value && (
-    isFilled.embed(props.pageData?.embed_video) || isFilled.linkToMedia(props.pageData?.media)
-))
+const hasVideo = computed(() => isFilled.embed(props.pageData?.embed_video))
+// Without it, the video shows its provider's thumbnail
+const poster = computed(() => isFilled.image(props.pageData?.image) ? props.pageData.image : undefined)
 
 const { open: openMediaViewer } = useMediaViewer()
 
@@ -79,11 +79,11 @@ const loading = ref(false)
         </div>
         <div :class="$style['media-wrapper']">
             <VPrismicMedia
-                v-if="hasVideo"
+                v-if="hasVideo || poster"
                 :field="mediaField"
                 :class="$style.media"
                 loading="eager"
-                :video-props="{ background: true }"
+                :video-props="{ background: true, poster }"
             />
         </div>
     </header>

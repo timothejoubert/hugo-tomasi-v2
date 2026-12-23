@@ -12,33 +12,33 @@
       "items": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Expertise",
+            "placeholder": "Ex. 3D & publicité"
           },
           "type": "Text"
         },
         "content": {
           "config": {
             "allowTargetBlank": true,
-            "label": "Content",
+            "label": "Description",
             "multi": "paragraph,strong,em,hyperlink,embed",
-            "placeholder": ""
+            "placeholder": "Une ou deux phrases"
           },
           "type": "StructuredText"
         },
         "side_title": {
           "config": {
-            "label": "Side title",
-            "placeholder": ""
+            "label": "Titre de l'encart",
+            "placeholder": "Ex. Ils ont travaillé avec moi"
           },
           "type": "Text"
         },
         "side_content": {
           "config": {
             "allowTargetBlank": true,
-            "label": "Side content",
+            "label": "Contenu de l'encart",
             "multi": "paragraph,hyperlink,strong,em,embed",
-            "placeholder": ""
+            "placeholder": "Ex. une liste de clients"
           },
           "type": "StructuredText"
         }
@@ -47,8 +47,8 @@
       "primary": {
         "title": {
           "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Titre",
+            "placeholder": "Ex. Mes expertises"
           },
           "type": "Text"
         }
