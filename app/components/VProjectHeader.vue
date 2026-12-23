@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { isFilled } from '@prismicio/client'
 import type { ProjectPageDocument } from '~~/prismicio-types'
 import { parsePrismicVideoMedia } from '~/utils/prismic/media'
 

@@ -30,11 +30,12 @@ describe('usePrismicFetchDocument', () => {
     })
 
     it('fetches a single type once whatever the route uid', async () => {
-        await fetchAt('/projets/alpha', prismicDocumentType.SETTING)
-        await fetchAt('/projets/beta', prismicDocumentType.SETTING)
+        // Not the setting: the schema.org plugin already fetched it when the app started
+        await fetchAt('/projets/alpha', prismicDocumentType.HOME)
+        await fetchAt('/projets/beta', prismicDocumentType.HOME)
 
         expect(getSingle).toHaveBeenCalledTimes(1)
-        expect(useNuxtApp().payload.data).toHaveProperty('page-setting-single-document')
+        expect(useNuxtApp().payload.data).toHaveProperty('page-home_page-single-document')
     })
 
     describe('on the preview page', () => {

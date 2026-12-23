@@ -105,9 +105,9 @@ export function resolvePrismicImage(image: PrismicImage, options: PrismicImageRe
     const optionWidth = toDimension(options.width)
     const optionHeight = toDimension(options.height)
     const width = optionWidth
-      ?? (optionHeight ? getHeightForWidth(optionHeight, image.height, image.width) : image.width)
+        ?? (optionHeight ? getHeightForWidth(optionHeight, image.height, image.width) : image.width)
     const height = optionHeight
-      ?? (optionWidth ? getHeightForWidth(optionWidth, image.width, image.height) : image.height)
+        ?? (optionWidth ? getHeightForWidth(optionWidth, image.width, image.height) : image.height)
 
     const modifiers: ResolvedPrismicImage['modifiers'] = {
         ...withoutUndefined(toNuxtImageNames(image.modifiers)),

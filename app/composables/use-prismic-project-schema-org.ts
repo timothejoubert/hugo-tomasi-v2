@@ -64,10 +64,11 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
                 : undefined,
         },
         defineBreadcrumb({
+            // Mutable copy: the definer's input type rejects the inferred entries
             itemListElement: [
                 ...(meta.breadcrumb || []),
                 { name: title, item: canonicalUrl },
-            ],
+            ] as { name: string, item: string }[],
         }),
     ])
 }

@@ -62,6 +62,7 @@ const showContent = ref(false)
                             size="sm"
                             :label="promote.link_label || $t('button.default_label')"
                             icon-name="material-symbols:arrow-outward"
+                            :aria-label="scopedProps.target === '_blank' ? `${promote.link_label || $t('button.default_label')} (${$t('link.new_window')})` : undefined"
                         />
                     </VPrismicLink>
                 </div>

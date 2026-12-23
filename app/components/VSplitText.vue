@@ -6,12 +6,8 @@ import { defineComponent, h } from 'vue'
 export default defineComponent({
     inheritAttrs: false,
     props: {
-        content: { type: [String, null, undefined], required: true },
+        content: { type: [String, null] as PropType<string | null>, default: undefined },
         render: String as PropType<'all' | 'lines' | 'words' | 'chars'>,
-    },
-    emits: {
-        customEvent: Function,
-        onCustomEvent: Function,
     },
     setup(props, { attrs }) {
         const splitTextData = splitText(props.content)
@@ -28,8 +24,6 @@ export default defineComponent({
                 }))
             })
         }
-
-        // const emits = defineEmits(['customEvent'])
 
         return () => {
             let renderNodes: VNode[] | VNode[][] | null = null
@@ -49,7 +43,7 @@ export default defineComponent({
                     return h('div', { 'class': attrs.class, 'data-line-index': i }, line)
                 })
             }
-            else if (splitTextData.all.length === 1) {
+            else if (splitTextData.all.length === 1 && splitTextData.all[0]) {
                 renderNodes = renderLine(splitTextData.all[0])
             }
             else {

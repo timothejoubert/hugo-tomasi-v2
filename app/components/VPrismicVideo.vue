@@ -98,8 +98,8 @@ async function play() {
         // The packaged skin renders its focusable container (role="group") in its shadow root
         const skin = root.value?.querySelector('video-skin')
         const target = skin?.shadowRoot?.querySelector<HTMLElement>('media-container')
-          || root.value?.querySelector<HTMLElement>('media-container, iframe')
-          || root.value
+            || root.value?.querySelector<HTMLElement>('media-container, iframe')
+            || root.value
         target?.focus()
     })
 }

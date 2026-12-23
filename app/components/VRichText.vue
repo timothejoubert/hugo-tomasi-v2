@@ -6,6 +6,7 @@ const props = defineProps<{
 }>()
 
 function parseTextBlocks(richTextBlock: RichTextField<'filled'>[number]) {
+    if (!('spans' in richTextBlock)) return []
     const { text, spans } = richTextBlock
     const result = []
     let cursor = 0

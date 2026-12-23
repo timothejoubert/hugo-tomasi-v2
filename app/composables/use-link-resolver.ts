@@ -1,9 +1,9 @@
-import type { ContentRelationshipField } from '@prismicio/client'
+import type { LinkField } from '@prismicio/client'
 import type {
     LocationAsRelativeRaw,
     _RouteRecordBase,
 } from 'vue-router'
-import type { PrismicReachableDocumentType, ReachableDocument } from '~/types/api'
+import type { ReachableDocument } from '~/types/api'
 import { type PrismicDocumentRoute, isPrismicDocumentRoute } from '~~/shared/prismic-schema'
 import { ensureProtocol } from '~/utils/url'
 
@@ -14,7 +14,7 @@ export type PossibleRouteReference
         | LocationAsRelativeRaw
         | _RouteRecordBase
         | ReachableDocument
-        | ContentRelationshipField<PrismicReachableDocumentType>
+        | LinkField
         | PrismicDocumentRoute
 
 export function useLinkResolver(reference: PossibleRouteReference) {
