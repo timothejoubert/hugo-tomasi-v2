@@ -7,3 +7,21 @@
 .fade-leave-to {
     opacity: 0;
 }
+
+// Page fade (`pageTransition` in nuxt.config.ts): out, then in. Off with reduced motion.
+.page-enter-active,
+.page-leave-active {
+    transition: opacity 0.3s;
+}
+
+.page-enter-from,
+.page-leave-to {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-enter-active,
+    .page-leave-active {
+        transition: none;
+    }
+}

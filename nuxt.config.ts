@@ -24,10 +24,13 @@ export default defineNuxtConfig({
         '@nuxtjs/robots',
         'nuxt-schema-org',
         '@vueuse/nuxt',
+        'nuxt-vitalizer',
     ],
     plugins: [],
     devtools: { enabled: true },
     app: {
+        // Fade between pages, see app/assets/scss/transitions/_fade.scss
+        pageTransition: { name: 'page', mode: 'out-in' },
         head: {
             link: [
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -174,6 +177,15 @@ export default defineNuxtConfig({
         ],
     },
 
+    typescript: {
+        // TS 6+ no longer auto-includes every @types package — nuxt.config.ts needs Node's `process` types.
+        nodeTsConfig: {
+            compilerOptions: {
+                types: ['node'],
+            },
+        },
+    },
+
     postcss: {
         plugins: {
             // https://github.com/cuth/postcss-pxtorem?tab=readme-ov-file#options
@@ -254,7 +266,7 @@ export default defineNuxtConfig({
         preview: PREVIEW_PATH,
         toolbar: true,
         clientConfig: {
-            routes: prismicDocumentRoutes,
+            routes: [...prismicDocumentRoutes],
         },
     },
 
@@ -270,5 +282,13 @@ export default defineNuxtConfig({
         // Static page routes (home/archive/about) are auto-discovered from app/pages — only
         // project uids need resolving explicitly, see shared/prismic-sitemap-urls.ts.
         urls: () => getPrismicSitemapUrls(repositoryName),
+    },
+
+    // https://github.com/johannschopplich/nuxt-vitalizer
+    vitalizer: {
+        // Disable prefetch to avoid render-blocking requests for async chunks.
+        disablePrefetchLinks: true,
+        // Disable preload to avoid render-blocking requests for async chunks.
+        disablePreloadLinks: true,
     },
 })
