@@ -5,6 +5,7 @@ import type { EmbedField, OEmbedExtra, VideoOEmbed } from '@prismicio/client'
 import { joinURL } from 'ufo'
 import { ensureProtocol } from '~/utils/url'
 import { getEmbedIframeUrl } from '~/utils/media/embed'
+import { getVideoUploadDate } from '~/utils/media/upload-date'
 import { getSchemaOrgIdentityId } from '~/utils/schema-org'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
 import type { ProjectPageDocument } from '~~/prismicio-types'
@@ -53,14 +54,12 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
             'url': canonicalUrl,
             'creator': { '@id': identityId },
             'keywords': doc.value.tags.length ? doc.value.tags.join(', ') : undefined,
-            // No dedicated "video upload date" field in Prismic — `creation_date` is the closest
-            // available approximation, same one used for the CreativeWork's own `dateCreated`.
             'video': hasVideo
                 ? defineVideo({
                     name: embed.title || title,
                     description: description,
                     thumbnailUrl: embed.thumbnail_url || undefined,
-                    uploadDate: isFilled.date(data.creation_date) ? data.creation_date : undefined,
+                    uploadDate: getVideoUploadDate(embed.embed_url, embed.upload_date),
                     embedUrl: getEmbedIframeUrl(embed.embed_url),
                 })
                 : undefined,
