@@ -216,9 +216,8 @@ export default defineNuxtConfig({
     // https://i18n.nuxtjs.org/docs/getting-started/usage
     i18n: {
         strategy: 'prefix_except_default',
-        detectBrowserLanguage: {
-            useCookie: true,
-        },
+        // One locale: nothing to detect, and no language cookie to set. Revisit when adding a locale
+        detectBrowserLanguage: false,
         defaultLocale: I18N_DEFAULT_LOCALE,
         locales: I18N_LOCALES.map(locale => ({
             code: locale,
