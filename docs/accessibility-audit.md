@@ -137,6 +137,10 @@ l'effet de nav reste ouvert.)*
 Dégradent significativement l'expérience sans bloquer totalement l'accès.
 
 ### P1-1 — Dialog `VWindow.vue` correctement implémenté mais apparemment non branché
+
+> Mise à jour du 2026-12-23 : `router.options.ts` a été supprimé (`71ced25`),
+> et `VWindow.vue` n'est toujours utilisé nulle part.
+
 **Fichiers** : `app/components/VWindow.vue`, `app/router.options.ts`, `app/pages/projets/[uid].vue`
 
 `VWindow.vue` a une implémentation dialog exemplaire (`role="dialog"`,
@@ -157,7 +161,12 @@ titre de la nouvelle page après navigation (voir P1-2), et le composant
 `VWindow.vue` inutilisé pourrait être retiré ou clairement marqué comme
 en attente.
 
-### P1-2 — Pas de gestion de focus explicite après navigation — **corrigé**
+### P1-2 — Pas de gestion de focus explicite après navigation — **à faire**
+
+> Mise à jour du 2026-12-23 : le correctif décrit plus bas n'est pas dans le
+> code. `focus-on-navigate.client.ts` n'a jamais été commité, et `<main>` porte
+> `tabindex="0"` (arrêt de tabulation inutile) au lieu de `-1`.
+
 **Fichiers** : `app/plugins/focus-on-navigate.client.ts`, `app/components/VPageWrapper.vue`
 **WCAG** : [2.4.3 Ordre de focus](https://www.w3.org/WAI/WCAG22/Understanding/focus-order) (A)
 
@@ -169,7 +178,7 @@ sur l'ancien lien cliqué ou sur `<body>`, ce qui désoriente un utilisateur
 clavier/lecteur d'écran sur un site à navigation interne fréquente
 (listing ↔ détail projet).
 
-> Corrigé : `<main id="main-content">` (`VPageWrapper.vue`) a désormais
+> Correctif prévu : `<main id="main-content">` (`VPageWrapper.vue`) a désormais
 > `tabindex="-1"` (le rendait non focusable programmatiquement), et un
 > nouveau plugin client `focus-on-navigate.client.ts` y déplace le focus
 > dans `router.afterEach`. Il réutilise exactement la même condition que
@@ -375,8 +384,8 @@ avant chaque mise en production.
 | P0-2 | Bloquant | ✅ Corrigé | Carrousel sans clavier, boutons sans nom | `VCarousel.vue`, `VProjectsCarousel.vue`, `VMediaViewer.vue` |
 | P0-3 | Bloquant | ✅ Corrigé | `<iframe>` embed sans `title` | `VVideoPlayer.vue`, `VPrismicMedia.vue`, `utils/prismic/media.ts` |
 | P0-4 | Bloquant | ⚠️ Partiel | Contraste `color-accent` / effet invert nav | `_themes.scss`, `VHighlightedText.vue` — effet nav laissé pour arbitrage DA |
-| P1-1 | Majeur | À faire | `VWindow.vue` non branché, focus modale à clarifier | `VWindow.vue`, `router.options.ts`, `projets/[uid].vue` |
-| P1-2 | Majeur | ✅ Corrigé | Pas de déplacement de focus après navigation | `plugins/focus-on-navigate.client.ts`, `VPageWrapper.vue` |
+| P1-1 | Majeur | À faire | `VWindow.vue` non branché, focus modale à clarifier | `VWindow.vue`, `projets/[uid].vue` |
+| P1-2 | Majeur | À faire (correctif absent du code) | Pas de déplacement de focus après navigation | `plugins/focus-on-navigate.client.ts`, `VPageWrapper.vue` |
 | P1-3 | Majeur | À faire (gouvernance) | `alt` dépendant à 100% de l'éditorial | `VPrismicImg.vue` |
 | P1-4 | Majeur | À faire | Rich text headless sans mapping sémantique garanti | `VRichText.vue`, `VText.vue` |
 | P1-5 | Majeur | À faire | Vidéo native sans sous-titres | `VVideoPlayer.vue` |

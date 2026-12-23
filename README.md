@@ -1,91 +1,47 @@
-# Hugo Tomasi — portfolio
+# Hugo Tomasi
 
-Site portfolio de Hugo Tomasi (motion designer, monteur, réalisateur), bâti
-avec Nuxt 4 et Prismic (repo Prismic : `hugo-tomasi-v2`).
+Portfolio de Hugo Tomasi, motion designer, monteur et réalisateur. Nuxt 4 +
+[Prismic](https://prismic.io), hébergé sur Netlify. Gestionnaire de paquets :
+**pnpm**. Version de Node : `.nvmrc`.
 
-## Prérequis
-
-- Node (voir `.nvmrc` — `lts/*`)
-- pnpm
-
-## Installation
+## Setup
 
 ```bash
+cp .env.sample .env
 pnpm install
+pnpm dev
 ```
 
 ## Variables d'environnement
 
-Trois fichiers, un seul rôle chacun :
+`.env.sample` est le modèle versionné. `.env` (local) et `.env.netlify`
+(valeurs de production) sont ignorés par git.
 
-| Fichier         | Rôle                                          | Suivi par git |
-| ---------------- | ---------------------------------------------- | ------------- |
-| `.env.sample`     | Template versionné, valeurs vides/génériques    | oui           |
-| `.env`            | Valeurs locales de dev                          | non           |
-| `.env.netlify`    | Valeurs de production (build Netlify)           | non           |
+| Variable | Rôle |
+| --- | --- |
+| `NUXT_PUBLIC_SITE_NAME` | Nom du site (SEO, schema.org) |
+| `NUXT_PUBLIC_SITE_URL` | URL canonique |
+| `NUXT_PUBLIC_SITE_ENV` | `production` active l'indexation et le sitemap |
+| `NUXT_PUBLIC_ANALYTICS_CLOUDFLARE_TOKEN` | Optionnel : sans lui, le script Cloudflare Web Analytics n'est pas injecté |
+| `PRISMIC_ACCESS_TOKEN` | Optionnel : lecture par les scripts si le repository Prismic est privé |
+| `PRISMIC_WRITE_TOKEN` | Scripts de migration uniquement |
 
-Variables :
+## Commandes
 
-- `NUXT_PUBLIC_SITE_NAME` — nom du site (SEO, schema.org)
-- `NUXT_PUBLIC_SITE_URL` — URL canonique du site
-- `NUXT_PUBLIC_SITE_ENV` — environnement (`local` / `production`)
-- `NUXT_PUBLIC_ANALYTICS_CLOUDFLARE_TOKEN` (optionnel) — token du beacon
-  Cloudflare Web Analytics ; le script n'est injecté que si cette variable est
-  renseignée
-- `PRISMIC_ACCESS_TOKEN` (optionnel) — token d'accès Prismic, utilisé par
-  `scripts/prismic-backup.js` si le repo Prismic n'est pas public
+Scripts : `package.json`. Les moins évidents :
 
-## Développement
+- `pnpm build` produit le site dans `dist/` ; c'est la commande de Netlify,
+  pas `pnpm generate` (raison dans `AGENTS.md`).
+- `pnpm type-gen` régénère `prismicio-types.d.ts` et les routes de
+  `prismic.config.json`.
+- `pnpm prismic:backup` copie tous les documents Prismic dans
+  `backup/prismic/<date>/`, ignoré par git.
 
-```bash
-pnpm dev        # serveur de dev sur http://localhost:3000
-pnpm build      # build de production
-pnpm generate   # génération statique
-pnpm preview    # prévisualisation du build
-```
-
-## Qualité de code
-
-```bash
-pnpm lint       # eslint + stylelint
-pnpm lint-fix   # avec --fix
-```
-
-## Prismic
-
-- `prismic.config.json` : `repositoryName` (repo Prismic ciblé), `libraries`
-  (slices), `routes` — **ce champ `routes` est généré, ne pas l'éditer à la
-  main** (voir plus bas).
-- `customtypes/` : modèles des types de document Prismic.
-- `app/slices/` : composants de slices.
-- `pnpm type-gen` : régénère `prismicio-types.d.ts` depuis les types Prismic,
-  puis `scripts/sync-prismic-routes.js` régénère automatiquement le champ
-  `routes` de `prismic.config.json` à partir de
-  `shared/prismic-schema.ts` (source unique de vérité route ↔ type de
-  document — voir plus bas).
-- `pnpm prismic:backup` : dump tous les documents du repo Prismic dans
-  `backup/prismic/<timestamp>/` (ignoré par git).
-
-Routes actuelles : accueil (`/:lang?`), à propos (`/:lang?/bio`), liste de
-projets (`/:lang?/projets`), page projet (`/:lang?/projets/:uid`).
-
-## Conventions du projet
-
-- **`shared/prismic-schema.ts`** est la source unique de vérité pour la
-  correspondance type de document Prismic ↔ route. Toute nouvelle route
-  Prismic passe par ce fichier (jamais un ajout manuel ailleurs).
-- **Composables** : préfixe `use-prismic-*` pour tout ce qui va chercher des
-  données Prismic (fetch de document, listing, locale, meta, schema.org) ;
-  préfixe `use-*` pour la logique générique de l'app (carousel, resizable,
-  etc.).
-- **Composants** : à plat sous `app/components/`, préfixés `V` (ex.
-  `VProjectCard.vue`). Pas de sous-dossiers `atoms/molecules/organisms`.
-- **i18n** : `i18n/locales/nuxt.<code>.json` pour les chaînes d'UI ; liste
-  des locales définie dans `i18n/i18n.ts`. Le français est la locale par
-  défaut (routes sans préfixe) ; `nuxt.en.json` existe mais n'est pas encore
-  peuplé.
+La collection `bruno/` contient des requêtes prêtes à l'emploi sur l'API Prismic.
 
 ## Documentation
 
-Voir [`CLAUDE.md`](./CLAUDE.md) pour l'architecture détaillée et la
-checklist à suivre pour dupliquer ce repo sur un nouveau projet client.
+- Détails pour reprendre le projet (et pour les agents) : `AGENTS.md`.
+- Accessibilité : `docs/accessibility-audit.md`.
+- Reste à faire : `TODO.md`.
+- Conventions (front, Nuxt, Prismic) : repo `home`, `docs/`.

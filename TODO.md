@@ -11,10 +11,17 @@
 
 - A11Y: le contenu affiché par VAnimatedText n'est pas correcte, chaque lettre et calculé individuellement comme s'il y a un espace entre chaque lettre. Mettre un aria-label avec le texte brut sur le parent ?
 
-### Next step
-- Ajouter un systeme de statistique/tracking pour savoir le nombre de visiteur par jours avec des informations de base. Un service gratuit et idéalement sans cookie.
+### Avant la bascule de hugotomasi.com
+- Remplacer les favicons, `apple-touch-icon.png` et `site.webmanifest`, encore des placeholders unis (`#151515`).
+- Appliquer les redirections de l'ancien site (`old-site-hugotomasi/redirect-plan.md`, local).
+- Redirections d'alias (`/bio`, `/about`) : elles sont prérendues, donc Netlify sert une page 200 avec meta-refresh au lieu d'une 301. Correction dans `../home/docs/learnings.md` (« Redirections prérendues servies en 200 sur Netlify »).
 
-- API: ce site est la nouvelle version de celui ci https://hugotomasi.com/, il faudrait dans un premier temps récupérer son contenu et de préparer un dossier sur mon ordi en local avec les fichiers correspondant (sur mon bureau). Aussi prévoir un plan de redirection. Une fois validé, il faudra faire un migration pour importer ces données dans le repo prismic.
+### Alignement sur les conventions de `../home/docs/`
+- `pnpm lint:js` : 56 erreurs de style (2026-12-23), surtout dans `app/slices/index.ts` et `scripts/`. Ignorer le premier (généré par Prismic), corriger le reste.
+- Ajouter un script `typecheck` et Vitest (`test/unit/`, `test/nuxt/`), comme dans le starter.
+- Supprimer `.editorconfig`, et l'extension correspondante dans `.vscode/extensions.json` ; déclarer les règles d'espaces dans ESLint et Stylelint, y compris sous `@stylistic/scss/`.
+- Erreurs de page : `useFetchPage` les lève lui-même, la convention les confie à `VPageWrapper`.
+- Composants jamais utilisés, à brancher ou supprimer : `VHeaderBottom`, `VHighlightedText`, `VProjectNeighbors`, `VSortLink`, `VStarRate`, `VTime`, `VWindow`.
 
 ### Done
 - perf: `VHeaderHome` — l'embed vidéo (iframe YouTube) était monté immédiatement au render initial, en concurrence avec le reste du chargement critique de la home. Le montage de `VPrismicMedia` est désormais différé à l'idle du navigateur (`requestIdleCallback`, fallback `setTimeout` 200ms), avec le thumbnail oEmbed de la vidéo (`embed_video.thumbnail_url`) affiché immédiatement en poster statique (`fetchpriority="high"`) pour que le hero reste visuellement complet pendant l'attente. Vérifié via le HTML SSR (`curl`) : plus aucun `<iframe>` dans le payload initial, seul le poster y figure ; l'iframe n'apparaît qu'après hydratation côté client.
