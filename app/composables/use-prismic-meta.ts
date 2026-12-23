@@ -6,7 +6,7 @@ import { ensureProtocol } from '~/utils/url'
 import { getSchemaOrgPrimaryImageId } from '~/utils/schema-org'
 import { getPrismicImage, resolvePrismicImage } from '~/utils/prismic/image'
 import { getPrismicMetaSource } from '#shared/prismic-meta'
-import { I18N_DEFAULT_LOCALE } from '~~/i18n/i18n'
+import { I18N_DEFAULT_LOCALE, I18N_LOCALES } from '~~/i18n/i18n'
 
 export interface PrismicMetaOptions {
     /** schema.org `WebPage` subtype for this route (e.g. `CollectionPage`, `AboutPage`). Omit to let `nuxt-schema-org` emit its default `WebPage` node. */
@@ -48,7 +48,8 @@ export function usePrismicMeta(documentOrRef?: MaybeRefOrGetter<ReachableDocumen
 
     const alternateLinks = computed<PageMetaAlternateLink[]>(() => {
         const alts = [
-            ...(doc.value?.alternate_languages || []),
+            // Prismic may hold translations in a language the site doesn't serve
+            ...(doc.value?.alternate_languages || []).filter(({ lang }) => I18N_LOCALES.some(locale => locale === getFormattedLocale(lang))),
             { id: 'default', type: doc.value?.type || '', lang: I18N_DEFAULT_LOCALE },
         ]
         return alts.map((alt) => {
