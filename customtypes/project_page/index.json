@@ -96,20 +96,28 @@
         },
         "type": "Text"
       },
-      "agency_name": {
+      "agencies": {
         "config": {
-          "label": "Agence",
-          "placeholder": "Vide si le projet est en direct"
+          "fields": {
+            "name": {
+              "config": {
+                "label": "Nom",
+                "placeholder": "Ex. Ateliers BK. Une ligne par agence"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "label": "Site de l'agence",
+                "select": "web"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Agences"
         },
-        "type": "Text"
-      },
-      "agency_link": {
-        "config": {
-          "allowTargetBlank": true,
-          "label": "Site de l'agence",
-          "select": "web"
-        },
-        "type": "Link"
+        "type": "Group"
       },
       "location": {
         "config": {

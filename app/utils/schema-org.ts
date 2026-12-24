@@ -5,6 +5,11 @@ export function getSchemaOrgPrimaryImageId(canonicalUrl: string) {
     return `${canonicalUrl}#primaryimage`
 }
 
+/** `@id` of the project list, declared in `VMainProjectListing` and referenced by the page that shows it. */
+export function getSchemaOrgProjectListId(siteUrl: string) {
+    return `${withTrailingSlash(siteUrl)}#projects`
+}
+
 /** `@id` nuxt-schema-org gives the site's Person, declared in `app/plugins/prismic-schema-org.ts`. */
 export function getSchemaOrgIdentityId(siteUrl: string) {
     return `${withTrailingSlash(siteUrl)}#identity`

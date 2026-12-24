@@ -34,6 +34,7 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
     const canonicalUrl = joinURL(siteUrl, useRoute().path)
     const { description } = getPrismicMetaSource(doc.value)
     const title = data.title || doc.value.uid
+    const agencies = data.agencies?.filter(({ name }) => name) ?? []
     const embed = data.embed as EmbedField<VideoOEmbed & OEmbedExtra>
     const hasVideo = isFilled.embed(embed) && embed.type === 'video'
     // `CreativeWork` has no dedicated nuxt-schema-org resolver (see the module-level comment
@@ -55,8 +56,8 @@ export function usePrismicProjectSchemaOrg(documentOrRef: MaybeRefOrGetter<Proje
             'url': canonicalUrl,
             'creator': { '@id': identityId },
             'funder': data.client ? { '@type': 'Organization', 'name': data.client } : undefined,
-            'producer': data.agency_name
-                ? { '@type': 'Organization', 'name': data.agency_name, 'url': getFilledLinkToWeb(data.agency_link)?.url }
+            'producer': agencies.length
+                ? agencies.map(({ name, link }) => ({ '@type': 'Organization', 'name': name, 'url': getFilledLinkToWeb(link)?.url }))
                 : undefined,
             'keywords': doc.value.tags.length ? doc.value.tags.join(', ') : undefined,
             'video': hasVideo

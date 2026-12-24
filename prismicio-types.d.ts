@@ -420,6 +420,31 @@ export type ProjectListingPageDocument<Lang extends string = string> = prismic.P
 type ProjectPageDocumentDataSlicesSlice = PromoteSliceSlice | MediaSliceSlice | MarqueeSliceSlice
 
 /**
+ * Item in *Projet → Agences*
+ */
+export interface ProjectPageDocumentDataAgenciesItem {
+	/**
+	 * Nom field in *Projet → Agences*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ex. Ateliers BK. Une ligne par agence
+	 * - **API ID Path**: project_page.agencies[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Site de l'agence field in *Projet → Agences*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project_page.agencies[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Content for Projet documents
  */
 interface ProjectPageDocumentData {
@@ -519,26 +544,15 @@ interface ProjectPageDocumentData {
 	client: prismic.KeyTextField;
 	
 	/**
-	 * Agence field in *Projet*
+	 * Agences field in *Projet*
 	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Vide si le projet est en direct
-	 * - **API ID Path**: project_page.agency_name
-	 * - **Tab**: Fiche technique
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	agency_name: prismic.KeyTextField;
-	
-	/**
-	 * Site de l'agence field in *Projet*
-	 *
-	 * - **Field Type**: Link
+	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: project_page.agency_link
+	 * - **API ID Path**: project_page.agencies[]
 	 * - **Tab**: Fiche technique
-	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	agency_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	agencies: prismic.GroupField<Simplify<ProjectPageDocumentDataAgenciesItem>>;
 	
 	/**
 	 * Lieu field in *Projet*
@@ -1304,6 +1318,7 @@ declare module "@prismicio/client" {
 			ProjectPageDocument,
 			ProjectPageDocumentData,
 			ProjectPageDocumentDataSlicesSlice,
+			ProjectPageDocumentDataAgenciesItem,
 			SettingDocument,
 			SettingDocumentData,
 			SettingDocumentDataPublisherSkillsItem,

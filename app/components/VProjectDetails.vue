@@ -9,11 +9,13 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const details = computed(() => [
-    { id: 'client', value: props.data.client },
-    { id: 'agency', value: props.data.agency_name, link: getFilledLinkToWeb(props.data.agency_link) },
-    { id: 'location', value: props.data.location },
-    { id: 'role', value: props.data.role },
-].filter(({ value }) => value))
+    { id: 'client', values: [{ name: props.data.client }] },
+    { id: 'agency', values: props.data.agencies?.map(({ name, link }) => ({ name, link: getFilledLinkToWeb(link) })) ?? [] },
+    { id: 'location', values: [{ name: props.data.location }] },
+    { id: 'role', values: [{ name: props.data.role }] },
+]
+    .map(({ id, values }) => ({ id, values: values.filter(({ name }) => name) }))
+    .filter(({ values }) => values.length))
 </script>
 
 <template>
@@ -23,22 +25,26 @@ const details = computed(() => [
         class="text-body-xs"
     >
         <div
-            v-for="{ id, value, link } in details"
+            v-for="{ id, values } in details"
             :key="id"
         >
             <dt :class="$style.label">
                 {{ t(`project_details.${id}`) }}
             </dt>
-            <dd :class="$style.value">
+            <dd
+                v-for="value in values"
+                :key="value.name || undefined"
+                :class="$style.value"
+            >
                 <VPrismicLink
-                    v-if="link"
-                    :to="link"
+                    v-if="'link' in value && value.link"
+                    :to="value.link"
                     :class="$style.link"
                 >
-                    {{ value }}
+                    {{ value.name }}
                 </VPrismicLink>
                 <template v-else>
-                    {{ value }}
+                    {{ value.name }}
                 </template>
             </dd>
         </div>

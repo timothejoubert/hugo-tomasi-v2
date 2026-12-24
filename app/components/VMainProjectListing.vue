@@ -1,5 +1,8 @@
 <script lang="ts" setup>
-import { getPrismicOrderingField, prismicDocumentType } from '~~/shared/prismic-schema'
+import { joinURL } from 'ufo'
+import { getPrismicOrderingField, getRoutePath, prismicDocumentType } from '~~/shared/prismic-schema'
+import { getSchemaOrgProjectListId } from '~/utils/schema-org'
+import { ensureProtocol } from '~/utils/url'
 
 const { data: projects } = await usePrismicFetchDocumentListing(prismicDocumentType.PROJECT, {
     orderings: [
@@ -9,6 +12,19 @@ const { data: projects } = await usePrismicFetchDocumentListing(prismicDocumentT
         },
     ],
 })
+
+const siteUrl = ensureProtocol(useRuntimeConfig().public.site.url)
+
+useSchemaOrg([{
+    '@type': 'ItemList',
+    '@id': getSchemaOrgProjectListId(siteUrl),
+    'itemListElement': projects.value?.map(({ uid, data }, index) => ({
+        '@type': 'ListItem',
+        'position': index + 1,
+        'name': data.title || uid,
+        'url': joinURL(siteUrl, getRoutePath(prismicDocumentType.PROJECT, { uid })),
+    })),
+}])
 
 const { phase } = usePageIntro()
 const pageRevealed = computed(() => phase.value === 'page' || phase.value === 'done')
