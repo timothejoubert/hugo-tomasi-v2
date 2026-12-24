@@ -76,9 +76,7 @@
           "label": "Compétences"
         },
         "type": "Group"
-      }
-    },
-    "Contact et réseaux": {
+      },
       "publisher_email": {
         "config": {
           "label": "Email"

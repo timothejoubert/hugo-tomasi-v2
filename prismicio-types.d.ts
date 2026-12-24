@@ -748,13 +748,15 @@ interface SettingDocumentData {
 	 * - **Tab**: Hugo
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	publisher_skills: prismic.GroupField<Simplify<SettingDocumentDataPublisherSkillsItem>>;/**
+	publisher_skills: prismic.GroupField<Simplify<SettingDocumentDataPublisherSkillsItem>>;
+	
+	/**
 	 * Email field in *Réglages du site*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: setting.publisher_email
-	 * - **Tab**: Contact et réseaux
+	 * - **Tab**: Hugo
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	publisher_email: prismic.KeyTextField;
@@ -765,7 +767,7 @@ interface SettingDocumentData {
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: setting.publisher_socials[]
-	 * - **Tab**: Contact et réseaux
+	 * - **Tab**: Hugo
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	publisher_socials: prismic.GroupField<Simplify<SettingDocumentDataPublisherSocialsItem>>;/**
